@@ -1,0 +1,34 @@
+
+> Пристегиваем макс. значение к каждой записи:
+
+SELECT
+
+t1.book, t1.hits, t2.maximum FROM books t1, 
+(select max(hits) as maximum from books ) t2
+
+***
+> Выбираем три рандомных записи:
+
+SELECT books.picture FROM books WHERE deleted = 0 ORDER BY RAND() LIMIT 3
+
+***
+
+> Вложенный SELECT:
+SELECT authors.author, authors.author_id, cnt, authors.photo, authors.describe FROM authors LEFT JOIN (SELECT distinct bookauthor.author, Count(*) as cnt FROM bookauthor group by bookauthor.author ) AS authorcount ON authors.author_id = authorcount.author
+
+***
+> Подсчет уникальных записей в таблицах связанных "многие-ко-многим"
+select author, count(*) as cnt from (select distinct book, author from bookauthor) as s1 group by author order by author desc
+
+В примере рассмотрено: есть таблица authors, books и bookauthor. bookauthor - таблица, связывающая authors и books по типу "многие ко многим"
+
+Подсчет книг каждого автора. Добавление к одной книге несколько раз одного автора не влияет на корректность подсчета.
+select `authors`.author, `authors`.author_id, sel3.cnt from authors left join 
+(select author, count(*) as cnt from (select distinct author, book from bookauthor) as sel2 group by author) as sel3
+on `authors`.author_id = sel3.author
+
+*** 
+Исключение: 
+
+WHERE `status`='1'
+  AND `id` NOT IN (70, 60, 50, 30, 1)
