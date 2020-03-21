@@ -1,0 +1,38 @@
+sudo apt install gnome-tweaks - advanced options
+
+> pc drives test
+apt install inxi
+inxi -Fzx
+
+> wifi autodisconnect:
+
+sudo modprobe iwlwifi 11n_disable=1 - fix wifi autodisable
+
+apt install laptop-mode-tools
+sudo lmt-config-gui
+
+apt install powertop
+
+sudo apt-get install tlp powertop
+sudo tlp start
+
+> remove unused packages (?)
+sudo apt autoremove
+
+> какому именно пакету принадлежит тот или иной файл
+dpkg -S /полный/путь/к/файлу
+
+> создать symlink («ссылку-синоним»)
+sudo ln -s python2.7 /usr/local/bin/python
+which python
+
+> kernel version of ubuntu:
+sudo uname -a
+
+>iconv -f WINDOWS-1251 -t UTF-8 -o output_file input_file - convert file between codepages
+
+
+head -n15 output_file.txt - output file to console (n lines)
+
+
+more output_file.txt - output file to console in viewport borders
