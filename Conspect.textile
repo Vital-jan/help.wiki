@@ -1,0 +1,345 @@
+
+<!doctype html>  - html5
+<html lang="ru"> (en,uk)
+<meta name="author" content="V. Kolomiiets"/>
+<meta name="description" content="apple watch"/>
+<meta charset="utf-8"/> - обязательный тег
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"> - не масштабировать страницу
+
+<meta http-equiv="refresh" content="3; url=http://google.com"/> - переадресация на др. сайт через 3 сек
+<meta http-equiv="refresh" content="3"/> - обновление страницы каждые 3 сек
+
+<meta http-equiv="pragma" content="no-cache">
+<meta http-equiv="cache-control" content="no-cache">
+
+<link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+
+	<link rel="stylesheet" media="screen" href="style.css"/> - для экрана
+	<link rel="stylesheet" media="print" href="style.css"/> - для принтера
+ 	<link rel="stylesheet" media="(max-device-width:480px)" href="mobile.css" />
+	
+=============== Шрифты: ======================================
+fonts-online.ru - скачать шрифты
+https://fonts.google.com/
+https://ukrfonts.com - українські шрифти
+
+https://www.fontsquirrel.com/tools/webfont-generator - генератор шрифтов
+https://developers.google.com/web/fundamentals/performance/optimizing-content-efficiency/webfont-optimization?hl=ru - форматы шрифтов
+
+EOT доступен только в IE, TTF поддерживается в этом браузере только частично. WOFF распространен шире всего, однако его нельзя использовать в некоторых старых браузерах, а над поддержкой WOFF 2.0 работают в настоящее время.
+
+https://fontawesome.com/icons?d=gallery&m=free
+https://material.io/tools/icons/?style=baseline
+https://seo-studio.pro/blog/special-characters-html5-and-css3/ - спецсимволы (полная версия)
+http://htmlbook.ru/samhtml/tekst/spetssimvoly - спецсимволы
+http://yoksel.github.io/unicode-table/ - символы юникода
+
+=============== Подключение material-icons ======================
+
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+http://vladmaxi.net/web-developer/css/22-luchshix-formy-vxoda-i-registracii-na-sajte-v-html-css.html - формы входа и авторизации
+http://shpargalkablog.ru/2017/08/semicircle.html - полукруг на CSS
+https://habr.com/post/126207/ - геометрические фигуры на CSS
+https://habr.com/post/136048/ - кнопки CSS
+https://html5book.ru/css3-animation/#animation-fill-mode - CSS анимация
+https://sass-scss.ru/guide/ - SASS
+https://code.visualstudio.com/shortcuts/keyboard-shortcuts-windows.pdf - VS code shortcuts/keyboard-shortcuts-windows
+http://seo-design.net/templates/free-responsive-bootstrap-html-templates - bootstrap шаблоны
+https://git-scm.com/book/uk/v2/ - Git
+php.net/manual/ru
+php.su
+
+=====================================================
+Статьи, инфо:
+http://qaru.site/questions/223797/can-php-work-with-a-ms-sql-database - MS SQL Server
+https://ru.bem.info/methodology/redefinition-levels/ - БЭМ (BEM)
+http://www.webmasters.by/articles/web-programming/3118-browser-detection-javascript.html - browser detection-javascript
+
+https://serpstat.com/ru/blog/samie-rasprostranennie-seo-oshibki-issledovanie-serpstat/?utm_source=facebook&utm_medium=smm&utm_campaign=ru-samie-rasprostranennie-seo-oshibki-issledovanie-serpstat&fbclid=IwAR2Ei1D1H3A24_nJWW0nnYNCzuo_VdGSWnbX3it-e3eIHWnAUCsabx5F_1s - SEO optimization
+
+https://habr.com/ru/post/138749/ - ТЗ
+https://m.habr.com/ru/company/ruvds/blog/456338/?fbclid=IwAR2BlbvJqPyLK6kW23Z3eekoOrFcxni9FEChx5E0HmoLvrXOY-sL6N4Q3uc - однострочники js
+https://rubika.com.ua/blog/skolko-stoit-sozdanie-sajta-ceny-na-sajt-v-2019-godu - стоимость работ
+
+https://unsplash.com/ - бесплатные картинки
+http://gooodnews.ru/index.php/pozitivnoe/pictures/6343-biokhimik-pokazal-kak-fantasticheski-vyglyadit-voda-kogda-ee-privodit-v-dvizhenie-zvuk?fbclid=IwAR0GalPcFty6pYblSmJL_TszUxmTI8WiYdX4J_KtxRQzcg9zPuaw9-4E2SM - интересные
+
+https://www.flaticon.com/ - free vector icons
+http://oformi-foto.ru/fotoramki/0.html - фоторамки
+https://icons8.com/animizer/ru/animate-static-image - анимация
+
+OpenCart
+https://opencart.ua/
+
+webpack
+https://learn.javascript.ru/screencast/webpack#webpack-1-intro
+
+gulp, bootstrap, plugins
+http://www.creative-seo.ru/blog/shattering-text-animation/
+
+PHPExcel, заметки программиста 
+https://codernote.ru/php/zagruzka-dannyx-iz-excel-v-mysql-s-pomoshhyu-php/
+
+
+================= Валидатор  ==========
+https://validator.w3.org/
+
+
+======= CSS ========================================
+Сброс стилей - принудительная настройка стилей по умолчанию (один из вар-тов - по Erik Meyer)
+	1. Универсальный селектор:
+	* {} - применяется абсолютно ко всем элементам.
+	2. Типовой селектор:
+	hq,h2 {}
+	3. Селектор класса:
+	.lead {}
+	p.cur {}
+	4. Идентификатор:
+	#first {	font-size: 1.2em;}
+	h1#header {	text-align: center; color: navy;}
+	
+	5. Мультикласс - без пробела или запятой
+	.lead.center {	}
+	<p class="lead center">
+	
+	6. Вложенные селекторы p strong {} - для тегов strong внутри селекторов p.
+	Селекторы перечисляются через пробел и читаются справа налево.
+	7. Дочерние footer > strong {}
+	Только для первого уровня вложенности тегов
+	8. Соседний strong+em {} - для em, который сразу после strong.	
+	тег-сосед - тот, который после.
+	9. Родственные strong ~ em {} все em после strong 
+	10. Cелекторы атрибутов	[title] {} - Стиль применяется к тем элементам, внутри которых добавлен указанный атрибут. Пробел между именем селектора и квадратными скобками не допускается.
+	em[title]
+	input[type=text]{	} - только для аттрибутов с определенным значением
+	a[href ^= "https"] - стиль применяется ко всем элементам, у которых значение атрибута начинаются с указанного текста.
+	a[href $= ".ru"] - стиль применяется ко всем элементам, у которых значение атрибута заканчиваются указанным текстом.
+	a[href *= ".ru/"] - вхождение текста
+
+[class*=col-] {border: 1px solid red;} 
+
+user-select: none - запрещает выделение текста мышью
+
+================================================================
+Все сталкивались с ситуацией, когда в Хроме при автозаполнении некоторых полей, например email или name, или любых других полей, которые заполнялись ранее в браузере, фон поля становится желтым, и никакими способами с указанием фона для данного инпута не получалось поменять цвет на нужный.
+
+@-webkit-keyframes autofill {
+  to {
+    color: inherit;
+    background: transparent;
+  }
+}
+ 
+input:-webkit-autofill {
+  -webkit-animation-name: autofill;
+  -webkit-animation-fill-mode: both;
+}
+============ SASS =============================
+&>* - для всех селекторов 1-го ур. вложенности
+
+--------------------------
+Миксины:
+--------------------------
+@mixin border-radius($radius) {
+}
+.box { @include border-radius(10px); }
+-------------------------
+Фрагментирование
+
+Фрагмент — это простой Sass-файл, имя которого начинается с нижнего подчеркивания, например, _partial.scss. Нижнее подчеркивание в имени Sass-файла говорит компилятору о том, что это только фрагмент и он не должен компилироваться в CSS. Фрагменты Sass подключаются при помощи директивы @import.
+---------------------------------
+Импорт:
+---------------
+// _reset.scss:
+{
+  .....
+}
+
+// base.scss:
+@import 'reset';
+-------------------------
+Расширение/Наследование
+---------------------------
+%message-shared {
+  .....
+}
+
+.message {
+  @extend %message-shared;
+}
+
+.success {
+  @extend %message-shared;
+  border-color: green;
+}
+
+----------------------------------------------
+.col {
+    &-span1 { width: 8.33%; }
+    &-span2 { width: 16.66%; }
+    &-span3 { width: 24.99%; }
+}
+результат:
+.col-span1 { width: 8.33%; }
+.col-span2 { width: 16.66%; }
+.col-span3 { width: 24.99%; }
+-------------------------------------------------
+.example {
+    border: {
+        style: dashed;
+        width: 30px;
+        color: blue;
+    }
+}
+----------------------------------------------------
+Математика:
+----------------
+width: 300px / 960px * 100%;
+
+==================== Вендорные префиксы ==================
+    -webkit-: браузеры Chrome, Safari, Opera;
+    -moz-: браузер Mozilla Firefox;
+    -ms-: браузер Internet Explorer.
+
+===== Правило спицефичности =====
+	a - style внутри тега (inline style) перебивает все другие установки
+	b - кол-во идентификаторов (идентификатор сильнее класса)
+	c - количество классов (класс сильнее селекторов)
+	d - кол-во идентификаторов в селекторе 
+	
+	!important - наивысший приоритет
+		
+================ ССЫЛКИ===================
+
+<a href="https://developer.mozilla.org/ru/" target="blank"> - открыть в новой вкладке
+<a href="porsche.png">Открыть файл в браузере</a>
+<a href="porsche.png" download="">Скачать файл</a>
+
+href="target.html" - в текущей папке
+href="../target.html" - выйти на 1 уровень выше
+href="../../target.html" - выйти на 2 уровня выше
+href="folder/target.html" - войти в папку
+href="../folder2/target.html" - выйти на уровень выше и войти в папку
+href="/target.html" - выход в корень
+
+p a:link {} - непосещенная ссылка
+p a:visited {} - посещенная
+p a:active {} - активная ссылка (во время удержания клавиши)
+p a:hover {} - наведен курсор
+
+href="mailto:karpenko.eugene@gmail.com?subject=Вопрос по HTML"
+href="callto:karpenko.eugene" - skype
+href="tel:+380632222222"
+<a title="WhatsApp" href="whatsapp://send?phone=+120345678910">WhatsApp</a>
+ 
+//ДЛЯ ПРИЛОЖЕНИЯ VIBER НА ПК
+<a title="Viber" href="viber://chat?number=+120345678910">Viber</a>
+ 
+//ДЛЯ ПРИЛОЖЕНИЯ VIBER НА МОБИЛЬНЫХ
+<a title="Viber" href="viber://add?number=120345678910">Viber</a>
+ 
+<a title="Telegram" href="tg://resolve?domain=nikname">Telegram</a>
+<a href="skype:nikname?chat">nikname</a>
+<a href="skype:nikname?call">Skype</a>
+
+----------     Якоря (внутренние ссылки)   -------------
+
+<a href="#top" id="linkToTop">Наверх</a> - переход к элементу с соответствующим id (<h1 id="top">Якоря (внутренние ссылки)</h1>)
+
+======================  Формы  ========================================
+disabled - данные эл-та формы не отправляются на сервер
+autofocus
+
+======================= Адаптивная верстка ===================
+Размеры контейнеров для медиа-запросов:
+--------------------------------------------------------------
+Настольные компьютеры и ноутбуки:  992px и больше 
+Планшеты:  от 768px до 992px
+Смартфоны:  от 540px до 768px;
+Мобильные телефоны:  от 0px до 540px;
+--------------------------------------------------------------
+@import url(desctop.css);
+@import url(tablet.css) (min-device-width:481px) and (max-device-width:768px);
+@import url(mobile.css) (max-device-width:480px);
+
+body {    background-color: red;}
+
+/*Далее остальные стили*/
+
+@media (max-width: 480px) {
+    
+    body {        background-color: blue;    }
+    /*Далее остальные стили*/
+
+
+	<link rel="stylesheet" href="task1.css">
+	<link rel="stylesheet" media="(max-width:992px)" href="task1-t.css" />
+	<link rel="stylesheet" media="(max-width:768px)" href="task1-s.css" />
+	<link rel="stylesheet" media="(max-width:540px)" href="task1-m.css" />
+---------------------------------------	
+MEDIA.CSS:
+@media only screen and (max-width:992px) 
+{
+    aside {
+        display: none;
+    }
+	
+------------Проверка поддержки браузером -------------------------------
+@supports (display: flex) {
+   /* Стили */
+}
+
+@supports not (display: flex) {
+   /* Стили */
+}
+
+@supports ((display: flex) or (display: -webkit-flex)) and (flex-wrap: wrap) {
+   /* Стили */
+}
+
+-------------- Bootstrap -------------------------------
+
+-lg: > 1200px
+-md: >= 992px
+-sm: >= 768px
+-xs: < 768px
+
+.col-md-offset-3 - Столбец  шириной в 3 колонки, премещенный на 3 колонки вправо
+.col-md-push-* и .col-md-pull-* - изменение порядка столбцов
+
+Класс	Описание
+.lead	Выделяет параграф увеличением размера текста
+.small	Уменьшает размер текста до 85% от родительского элемента
+.text-left	Равнение текста по левому краю
+.text-center	Центровка текста
+.text-right	Равнение текста по правому краю
+.text-justify	Выравнивание текста по левому и правому краям
+.text-nowrap	Текст без переносов строк
+.text-lowercase	Текст в нижнем регистре
+.text-uppercase	Текст в верхнем регистре
+.text-capitalize	Каждое Слово С Заглавной Буквы
+.list-unstyled	Убирает стандартное оформление для списка и отступы для его элементов. Работает как для <ul>, так и для <ol>. Стили уберутся только для элементов первого уровня вложенности. Чтобы убрать стили для другой вложенности, используйте это класс снова для их родительских элементов.
+.list-inline	Отображает все элементы списка в одну строку, превращая их в строчные
+.dl-horizontal	Используется для terms (<dt>) и descriptions (<dl>) в <dl> (списке описаний, description list). Вместо вертикального отображения описания под заголовком пары располагаются горизонтально. В случаях небольших экранов списки описаний с таким классом будут отображаться как обычно, вертикально ориентированными.
+	Повна довідка по кнопкам в Bootstrap
+Клас	Опис
+.btn	Додає базове оформлення кнопці
+.btn-default	Стандартний вид кнопки
+.btn-primary	Основна кнопка
+.btn-success	Підтвердження
+.btn-info	Кнопка для інформаційних повідомлень
+.btn-warning	Кнопка для попереджень
+.btn-danger	Кнопка відміни, очистки форми
+.btn-link	Кнопка, що виглядає як посилання
+.btn-lg	Великий розмір кнопки
+.btn-sm	Маленький розмір
+.btn-xs	Ще менший розмір
+.btn-block	Блочний вид кнопки (вона займає всю ширину батьківського елементу)
+.active	Кнопка вигладяє натиснутою
+.disabled	Неактивна кнопка
+
+================================================================
