@@ -1,48 +1,34 @@
-
 https://bakhirev.biz/book/#dcbzy - сюрреализм на js
-
 https://babeljs.io/	- перекодировка в ES5 
-
 www.npmjs.com
-
 codewars.com - задачи по js
 
 ***
 
 1. если одно значение null а другое undefined - значения равны.
-
 2. если одно значение число, а второе строка, то строка преобразоваться в число и производиться сравнение.
-
 3. если одно значение true оно преобразуется в 1, если значение false оно преобразоваться в 0.
 			 
 Оператор идентичности "===" предназначен для проверки значений двух переменных на идентичность, 
     при этом необходимо помнить о следующих правилах:
         
         1. если значения имеют разные типы они не идентичны.
-
         2. если значения являются числами имеют одинаковые значения и не являются значения NaN - они идентичны.
-
         3. если две строки имеют одинаковую длину и содержат одни и те же символы - они идентичны.
-
         4. два одинаковых логических значения идентичны.
 		
 > Условие switch
 
 switch (number) {
-
 case "1":       { document.write("Один"); };
-
                 break; 
-
 case "2":       { document.write("Два"); };
-
                 break;
-
 default:        { document.write("Вы ввели значение отличное от 1 и 2.");};
-
         }
 
 ***
+
 Math.floor() - Округляет вниз
 Math.ceil - Округляет вверх
 Math.round - Округляет до ближайшего целого
@@ -51,12 +37,18 @@ Math.pow(x, exp) - Возводит число в степень
 Math.max(a, b, c...) - Возвращает наибольший из списка аргументов
 Math.min(a, b, c...) - Возвращает наименьший из списка аргументов
 Math.random() - Возвращает псевдослучайное число в интервале [0,1) – то есть между 0 (включительно) и 1 (не включая). Генератор случайных чисел инициализуется текущим временем.
----------------------------------------------------------------------------
+
+***
+
 typeof variable - возвращает тип переменной.
 isNaN()
 
+***
+
 c = parseInt(str); // - переводит строку в числовой формат integer, игнорируя все знаки в строке после первого не числа
 d = parseFloat(str); // - переводит строку в вещественный числовой формат, игнорируя все знаки в строке после первого не числа (кроме точки)
+
+***
 
 .toString(); перевод числа в строку
 .toFixed(n) - переводит число в строку с n знаков после запятой
@@ -78,7 +70,9 @@ charCodeFrom(a,b,...,c) - возвращает строку из указанн�
 .slice(start [, end]) возвращает часть строки от позиции start до, но не включая, позиции end. Отличие substring и slice в работе с отрицательными значениями
 
 str.replace(/\s+/g, '') - удалить пробелы
-========================= Массивы ==================================================
+
+***
+> Массивы
 let phonesArr = [];
 var numbers = new Array(1, 2, 3); 
 var digits = new Array(5);
@@ -96,7 +90,8 @@ var digits = new Array(5);
 .lastIndexOf(<>) - с конца
 .every - проверяет массив на соответствие всех эл-тов условию, описанному в функции, передаваемой в виде аргумента
 .some - проверяет массив на соответствие хотя бы одного эл-та условию, описанному в функции, передаваемой в виде аргумента
-Пример:
+
+> Пример:
 	var a = [1,2,3,4,5,6,7,8];
 	function check(n) {return n > 0;}
 	console.log(a.every(check));
@@ -105,7 +100,7 @@ var digits = new Array(5);
 	
 массив объектов:
 console.log(phones.every(item => item.priceUAH <= 25000));
--------------------------
+
 .sort() - сортирует массив как массив строк
 .sort((a, b) => a.length - b.length); // - для массива строковых значений
 a.sort((a, b) => a > b ? 1 : -1); - для строк
@@ -114,23 +109,31 @@ a.sort((a, b) => a.price - b.price); - для объектов
 
 var sortBy = (a, b) => a > b ? 1 : -1;
 .sort(sortBy)
-// ------------------- Перебор значений массива ------------------
+
+> Перебор значений массива
+
 phones.forEach(function(item, pos[, arr]){ // item - текущий эл-т, pos - тек. позиция, arr - сам массив
 	console.log(pos + 1, item.productName, arr);
 	
 	a.forEach( (i, n, arr) => arr[n] = i + 'a' );
 });
-// --------------------------- Фильтр --------------------
+
+
+> Фильтр
+
 var a = [45,67,84,23,45,78,40];
 var f = a.filter(function (n){ // n - каждый эл-т массива
     return n % 2 == 0; // условие фильтра
 }); // рез-тат помещаем в новый массив
 
-// ---------------------------- Поиск ---------------
+> Поиск
+
 .find - ищет 1-й попавшийся, соотв. условию
 arr.find((e)=>{return e==5})
 
-====================== Объекты =====================================================
+***
+> Объекты
+
 let admin = {
 	name: "Eugene",
 	age: 36,
@@ -141,7 +144,8 @@ let user = admin;
 
 user.name = "Andrey";
 
-// Клонирование объектов
+> Клонирование объектов
+
 admin = {
 	name: "Eugene",
 	age: 36,
@@ -151,8 +155,6 @@ user = {};
 for(key in admin){
 	user[key] = admin[key];
 }
-
-======================== Клонирование объектов =============================
 
 var user = {
     name:'eee',
@@ -165,17 +167,22 @@ for (key in user) {
     player[key] = user [key];
 }
 
-// =================== JSON ======================
+***
+
+> JSON
 var player = JSON.parse(JSON.stringify(user));
 var user = '{ "name": "Вася", "age": 35, "isAdmin": false, "friends": [0,1,2,3] }';
 
-=================== Функции =====================
+***
+> Функции
+
 var sum = new Function ('a', 'b', 'return a + b');
 // все аргументы, кроме последнего - аргументы функции, последний аргумент - тело функции. Function  с большой буквы.
 
 eval('var x=5; var y=2; console.log(x+y)'); - js код находится в кавычках (работает только в браузере)
 
-//------------------ => ---------------------
+> стрелка-функция
+
 var sum4 = (a, b) => a + b;
 var pow = n => n*n;
 var hello = () => 'Hello, world';
@@ -184,7 +191,9 @@ var sum5 = (a, b, c) => {
     r += c;
     return r;
 }
-// ------------- Произвольное к-во аргументов ------------------
+
+> Произвольное к-во аргументов
+
 function sum () {
     var r = 0;
     for (var j = 0; j<arguments.length; j++) {
@@ -198,7 +207,9 @@ var arrTransition = (...rest) => {
     for (var j = 0; j < rest.length; j++) {rest[j] = j%2==0 ? rest[j] = rest[j] + 1 : rest[j] = rest[j] -1;}
     return rest;
 }
-// ==================== Вложенный вызов =========================
+
+> Вложенный вызов
+
 function f(a) {
     return function(b) {
         return a + b;
@@ -207,7 +218,8 @@ function f(a) {
 
 console.log(f(5)(3));
 
-// =================== callback =================================
+> callback
+
 function sum (a, b)  {
     return a + b;
 }
@@ -221,14 +233,17 @@ function operation (a, b, action) {
 
 console.log(operation(10, 2, sum));
 console.log(operation (12, 5, (a, b) => a * b));
-========================== Самовызывающаяся функция ==============
+
+> Самовызывающаяся функция
+
 (function() {} ) ()
 или
 ; (function() {} ) () ;
 или
 (function {} () );
 
-========================= Замыкание ==============================
+> Замыкание
+
 setGlobals = (globalVariable) => {
     return function(delta) {
         globalVariable += delta;
@@ -239,14 +254,18 @@ setGlobals = (globalVariable) => {
 changeGlobals = setGlobals(5); // задаем исходное значение скрытой глобальной пер-ной
 
 changeGlobals(10); // меняем значение
-========================== Ссылки ================================
+
+***
+> Ссылки
+
 document.location.href = "http://www..."; - переход по ссылке
 document.location.replace("http://www..."); - так, чтобы в истории браузера не осталась запись о текущей странице
 location.reload(true) - перезагрузка страницы
 
 window.open([URL, name, specs, replace])
 
-========================== События ===============================
+***
+> События
 
 onmouseenter/onmouseleave - заход / выход на элемент. дочерние элементы игнорируются (при заходе на дочерний не генерируется mouseout для родителя).
 window.onResize
@@ -267,8 +286,9 @@ event.preventDefault() - отменяет действие по умолчани
 Метод addEventListener додає подію до об'єкту і вказує function яка буде виконуватися при виникнені події. Прицьому вказаній функції у параметрі function буде передаватися лише один параметр: об'єкт Event. Щоб передати параметр функції яку вказали в addEventListener потрібно у параметр function передати об'єкт в якому вказати handleEvent:функцію і необхідні параметри. Прицьому параметри не будуть доступні як параметри функції а як this.назва параметру
 document.getElementById("test2").addEventListener('click',{handleEvent:f, a:10, p:'переданий "параметр"'});
 
+***
+> Смартфон
 
------ Смартфон: ----------------
 События: touchstart, touchend 
 touchmove
 event.changedTouches[0].pageX / pageY
@@ -279,7 +299,9 @@ touchcancel - срабатывает когда точка соприкосно�
 
 http://vvz.nw.ru/Lessons/JavaScript/events.htm - список событий
 
-================================= DOM ================================
+***
+> DOM
+
 window.screen.availWidth (height) - физические размеры экрана (статичные)
 window.innerWidth, window.innerHeight - размеры окна браузера
 
@@ -305,7 +327,7 @@ elem.matches(<селектор>) - проверяет эл-т на соотве�
 
 <img src = "1.jpg" onerror = "this.style.display = 'none'"> - скрыть картинку, если не загружается
 
-------- Узлы документа --------------
+> Узлы документа
 
 childNodes[i] - узлы документа
 childNodes[i].nodeType - тип узла (1 - элемент; 2 - атрибут; 3- текстовый узел; 8 - коментарий; 9 - узел документа (document); 10 - декларация типа док-та (!doctype html...)
@@ -317,14 +339,15 @@ parentNode - родительский узел
 .nodeType
 .nodeName
 
-------------- Элементы документа -----------------
+> Элементы документа
 
 parentElement - родительский элемент
 nextElementSibling, previousElementSibling
 firstElementChild, lastElementChild
 children
 
------------- Стили ----------------------------
+***
+> Стили
 
 getComputedStyle(element).backgroundColor - получить стиль, описанный в CSS
 getComputedStyle(element[, pseudo])
@@ -335,21 +358,21 @@ const {pageX, pageY} = event;
 
 el.style.cssText="color: red" - задать стиль в виде строки
 
------------ Атрибуты --------------------------------
+> Атрибуты
 
 element.setAttribute('attribute', 'value')
 getAttribute
 removeAttribute
 el.getAttributeNode - возвр сам аттрибут, а не его значение: getAttributeNode('class') > 'class = "slider"'
 
------------- data - атрибуты ---------------------
+> data - атрибуты
 
 <span data-color="red"></span>
 доступ:
 el.getAttribute("data-color")
 el.dataset.color
 
------------ Элементы ----------------
+> Элементы
 
 .createElement("тег")
 .appendChild - добавить дочерний элемент
@@ -357,7 +380,7 @@ parentElem.insertBefore (<что добавить>, <перед чем доба�
 .removeChild - удаление элемента
 .replaceChild - замена одного элемента на другой
 
------------ Методы classList: ---------------------------
+> Методы classList
 
     elem.classList.contains("class") – возвращает true/false, в зависимости от того, есть ли у элемента класс class.
     elem.classList.add/remove("class") – добавляет/удаляет класс class
@@ -367,12 +390,15 @@ Element.classList.item()
 Element.classList.length
 Element.classList.toString()
 Element.className
-	
------------- Проверка поддержки браузером ------------------
+
+***
+
+> Проверка поддержки браузером
+
 CSS.supports("display", "flex"); /* true / false */
 el.style['display'] - возвращает значение или undefined, если браузер не поодерживает данное css-свойство
 
-============= Размеры и прокрутка =======================
+> Размеры и прокрутка
 
 window.pageXOffset/pageYOffset - текущая прокрутка страницы (смещение, r/o)
 window.innerWidth/innerHeight - размеры видимой части vp, без учета полосы прокрутки
@@ -393,14 +419,17 @@ window.scrollTo(pageX,pageY) – задать абсолютные коорди�
 window.scrollBy(x,y) – прокрутить относительно текущего места.
 elem.scrollIntoView(true/false) – прокрутить, чтобы элемент elem стал виден (true - вверху, по умолчанию; false - внизу)
 
-============= localStorage ==============================
+***
+> localStorage
 
 localStorage.setItem('ключ', 'значение')
 localStorage.getItem('ключ')
 localStorage.removeItem("Ключ")
 localStorage.clear()
 
-============== Формы ================
+***
+> Формы
+
 Доступ к элементам формы:
 <form name="admin">
 let form = document.forms.admin.elements;
@@ -409,7 +438,8 @@ form.elements - список эл-тов формы
 .elements[0]
 autofocus - атрибут, устанавливающий фокус
 
-===================== Браузер ========================
+> Браузер
+
 if (navigator.userAgent.search("MSIE") >= 0) {
     //code goes here
 }
@@ -426,7 +456,9 @@ else if (navigator.userAgent.search("Opera") >= 0) {
     //code goes here
 }
 
-======================= отслеживание изменений свойства объекта ======================
+***
+> отслеживание изменений свойства объекта
+
         var oScope = {
             $privateScope:{},
             notify:function(sPropertyPath) {
