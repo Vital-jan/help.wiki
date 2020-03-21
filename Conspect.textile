@@ -1,4 +1,4 @@
-
+<pre><code>
 <!doctype html>  - html5
 <html lang="ru"> (en,uk)
 <meta name="author" content="V. Kolomiiets"/>
@@ -341,5 +341,4 @@ MEDIA.CSS:
 .btn-block	Блочний вид кнопки (вона займає всю ширину батьківського елементу)
 .active	Кнопка вигладяє натиснутою
 .disabled	Неактивна кнопка
-
-================================================================
+</code></pre>
