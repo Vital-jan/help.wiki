@@ -1,0 +1,221 @@
+web серверы:
+1. denwer php 5.3.13
+2. open server
+3. wamp
+4. vscode php server
+
+-------------------------------------
+denver кодировка:
+/usr/local/apache/conf/httpd.conf
+AddDefaultCharset utf8
+-------------------------------------
+simple_html_dom.php - парсинг сайтов
+-------------------------------------
+
+Кодировка php mysql:
+mysqli_set_charset($db_connect, 'utf8');
+echo mysqli_character_set_name ($db_connect);
+
+//
+/* ..... */ 
+# коментарий
+
+echo "aaa"."ddd";
+<?="sss"." ddd" ?> - краткая форма echo
+
+$a = &$b; - ссылка
+
+define ("PI", 3.1415926); - константа (имя заглавными)
+echo PI - без знака $
+const PI = 3.1415926;
+
+unset ($x) - удалить пер-ную
+isset() - объявлена ли пер-я
+gettype()
+empty()
+settype($имя, тип)
+
+$$a - значение пер-ной, имя к-рой содержится в пер-ной $a
+
+<?php if ($expression == true): ?>
+  Это будет отображено, если выражение истинно.
+<?php else: ?>
+  В ином случае будет отображено это.
+<?php endif; ?>
+
+true / false - регистронезависимы
+
+bool(), boolean() - преобр. в boolean
+значения 0, 0.0, "0", "", NULL, пустой массив, SimpleXML из пустых тегов = false
+
+0 - восьмиричное
+0x - шестнадцатиричное
+0b - двоичное
+
+----- Строки: -------------------------------
+
+в двойных кавычках допускаются спецсимволы \n и обрабатываются пер-ные
+\t - табуляция
+\$ - знак $
+
+strlen($str);
+$str .= "abc"; - эквивалент $str = $str + 'abc';
+implode(<строка-разделитель", <массив>) - объединяет массив в строку
+strip_tags($text) - удаляет теги HTML
+substr($text, <начало>, <длина>)
+strpos ( <Где искать>, <что искать> [, <стартовая позиция>] ) 
+stripos - т. самое с учетом регистра
+
+explode(<разделитель>, <строка>) - возвр. массив
+
+wordwrap(str, width, [break, cut]) - перенос строки
+strip_tags ( string str [, string allowable_tags] ) -- Удаляет HTML и PHP тэги из строки
+addslashes()
+stripslashes()
+htmlspecialchars()
+urldecode()
+quotemeta()
+magic_quotes_gpc()
+get_magic_quotes_gpc()
+
+----- Массивы --------------------------------
+
+$a = array(1,2,3,4,5);
+$a = array(index => value, index2 => value2);
+
+$a[] = 'value' - добавляет эл-т в конец
+unshift() - удаляет 1-й эл-т
+count() - длина массива
+
+print_r($a) - вывод массива
+var_dump($a); - вывод массива 
+
+
+ foreach ($b as $key=>$value) {
+     echo $key."=>".$value."<br>";
+ }
+ 
+ --------Сортировка ассоциативного массива по значению ключа ----------------
+ 
+ function SortByKeyValue($data, $sortKey, $sort_flags=SORT_ASC)
+{
+    if (empty($data) or empty($sortKey)) return $data;
+
+    $ordered = array();
+    foreach ($data as $key => $value)
+        $ordered[$value[$sortKey]] = $value;
+
+    ksort($ordered, $sort_flags);
+
+    return array_values($ordered); *// array_values() added for identical result with multisort*
+}
+
+----- Суперглобальные массивы -----------------
+$v = 5;
+доступ из тела функции: $GLOBALS[v]
+
+-------------------- Встроенные функции ------------------------
+phpinfo();
+gettype();
+preg_match ( string pattern, string subject [, array &matches [, int flags [, int offset]]] ) - Выполняет проверку на соответствие регулярному выражению
+is_url
+filter_var($url, FILTER_VALIDATE_URL)
+
+ini_get(post_max_size) - макс. размер для загрузки черещ POST
+ini_get(upload_max_filesize) - макс размер загружаемых файлов
+
+nl2br() - Возвращает строку string, в которой перед каждым переводом строки вставлен '<br />'
+htmlentities - Преобразует символы в соответствующие HTML сущности.
+html_entity_decode() - в противоположность функции htmlentities(), Преобразует HTML сущности в строке string в соответствующие символы.
+
+
+-------------------- Функции ------------------------
+Имена ф-й регистронезависимы
+function_exists() - существует ли функция
+global $a, $b - декларировать глобальные пер-е внутри ф-и
+
+static $a = 0; - при каждом последующем вызове значение $a запоминается 
+
+include 'имя файла';
+include_once 'имя файла';
+require 'имя файла';
+require_once 'имя файла';
+
+---------------------- MySQL ------------------------------------------
+MySQL Workbench.
+Navicat
+
+$db = mysql_connect("localhost","user","12345");
+mysql_select_db("test",$db);
+
+$query = mysql_query("SELECT * FROM messages",$db);
+mysql_free_result($query); - освобождает память занятую mysql_query
+
+mysql_fetch_array($result); - преобразовывает рез-тат запроса в массив
+mysql_fetch_assoc($result); - преобразовывает рез-тат запроса в ассоциативный массив
+$resultSet = array();
+while ($cRecord = mysql_fetch_assoc($query)) {
+  $resultSet[] = $cRecord;
+}
+mysql_client_encoding($db) - возвращает кодировку соединения с дб
+mysql_close($db); - закрывает соединение mysql_connect
+
+----- Сортування українською -----------
+Для правильного сортування - кодування utf8_unicode_ci
+
+setlocale(LC_ALL, 'ukr');
+
+$displayname = array('Ващенк','Єлюхін','Аритиченк','Ясаєв','Івк');
+
+sort($displayname,SORT_LOCALE_STRING);
+
+------------------------ Файловая система -----------------------------------------
+$_SERVER['DOCUMENT_ROOT'] - путь к корневому каталогу без слеша в конце
+file_exists - существование файла
+unlink
+
+$pictures = scandir(path); - содержимое папки
+// path - относительный или абсолютный путь
+array_shift($pictures); - убираем "."
+array_shift($pictures); - убираем ".."
+	
+-------------------------- $_SESSION -------------------------------------------------
+session_start(); - в самом начале php файла
+echo ini_get("session.cookie_lifetime");
+ini_set('session.gc_maxlifetime', 86400); 86400 - секунд в сутках
+
+if (isset($_SESSION))
+$_SESSION['login'] = 
+
+---------------------------------------------------------------------------
+filter_var (variable, validate)
+validate:
+FILTER_VALIDATE_BOOLEAN — проверяет, что значение является корректным булевым значением. Использует неявное приведение типов. Примеры валидных значений: «1», «true», «on», «yes».
+FILTER_VALIDATE_EMAIL — проверяет, что значение является корректным email.
+FILTER_VALIDATE_FLOAT — проверяет, что значение является корректным числом с плавающей точкой.
+FILTER_VALIDATE_INT — проверяет, что значение является корректным целым числом. Дополнительно можно проверить входит ли значение в определенный диапазон.
+FILTER_VALIDATE_IP — проверяет, что значение является корректным ip-адресом (v4 или v6). Дополнительно можно проверить, что IP соответствует протоколу IPv4 или IPv6, а также отсутствие вхождения в частные или зарезервированные диапазоны.
+FILTER_VALIDATE_REGEXP — Проверяет значение на соответствие regexp, Perl-совместимому регулярному выражению.
+FILTER_VALIDATE_URL — проверяет, что значение является корректным url адресом (в соответствии с RFC 2396).
+---------------------------------------------------------------------------
+CodeIgniter
+---------------------------------------------------------------------------
+MVC - Model View Control
+
+config/config.php :
+$config['base_url'] = 'localhost/ci';
+$config['index_page'] = ''; // оставляем пустым
+$config['permitted_uri_chars'] = 'a-z 0-9~%.:_\-';
+config/database.php
+config/autoload.php
+
+Оставляем только:
+application
+system
+index.php
+.htaccess
+
+Контроллеры:
+1. Имя файла с большой буквы
+2. Файл должен содержать класс с именем, идентичным имени файла
+$config['rewrite_short_tags'] = TRUE; // короткая форма php
