@@ -36,3 +36,7 @@ head -n15 output_file.txt - output file to console (n lines)
 
 
 more output_file.txt - output file to console in viewport borders
+
+> ip address:
+ip addr show
+
