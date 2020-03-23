@@ -1,0 +1,17 @@
+sudo apt install postgresql
+
+sudo apt install postgresql-client-common
+
+$ sudo -i -u postgres
+    $ psql
+    > postgres=# \q  - for quite
+
+sudo -u postgres psql
+
+createuser -P -s -e name
+
+man createuser
+
+> Create db:
+
+	$ createdb name
