@@ -1,0 +1,71 @@
+https://igorosa.com/sozdanie-sajta-na-pythondjango-ustanovka-django-i-sozdanie-proekta/
+
+Django install:
+	pip3 install Django
+	python3 -m django --version
+	django-admin startproject <projectname> - new django project
+	python3 manage.py startapp polls - create new django application
+
+	pip3 freeze > requirements.txt
+	pip3 install -r requirements.txt
+
+***
+in settings.py:
+	INSTALLED_APPS = [
+	    'polls.apps.PollsConfig',
+	    'django.contrib.admin',
+	    'django.contrib.auth',
+	    'django.contrib.contenttypes',
+	    'django.contrib.sessions',
+	    'django.contrib.messages',
+	    'django.contrib.staticfiles',
+	]
+
+	DATABASES = {
+    		'default': {
+			'ENGINE': 'django.db.backends.postgresql',
+			'NAME': 'start',                      
+			'USER': 'admin',
+			'PASSWORD': '1234',
+			'HOST': '127.0.0.1',
+			'PORT': '',
+		    }
+		}
+***
+	python3 manage.py runserver - start django server (127.0.0.1)
+	(or: python3 manage.py runserver 0:8000 - start django server at defines ip and port)
+
+
+postgresql install:
+	sudo apt install postgresql
+	sudo apt install postgresql-client-common
+	sudo apt install python3-dev libpq-dev
+	pip3 install psycopg2
+
+sudo -u postgres psql - start postgres session 
+
+postgres=# CREATE DATABASE myproject; (";" must be and of each line)
+postgres=# CREATE USER myprojectuser WITH PASSWORD '1234';
+
+postgres=# 
+show timezone;
+ALTER USER <user> WITH PASSWORD '<password>'; - change user password
+DROP DATABASE <database>; - delete database (db must be disconnect)
+\password - change user password
+\l - databases list
+\c - database select
+\? - commands list
+\q - exit postgress session
+\dt — список всех таблиц.
+\d table — структура таблицы table.
+\du — список всех пользователей и их привилегий.
+\dt+ — список всех таблиц с описанием.
+\dt *s* — список всех таблиц, содержащих s в имени.
+\i FILE — выполнить команды из файла FILE.
+\o FILE — сохранить результат запроса в файл FILE.
+\a — переключение между режимами вывода: с/без выравнивания
+
+python3 manage.py makemigrations <projectname> - create migrations based on current models
+python3 manage.py migrate - default db
+
+python3 manage.py shell - start django app in command line
