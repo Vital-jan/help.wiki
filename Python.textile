@@ -22,3 +22,12 @@ int(x)
 str(x)
 
 Logical: and, or, not
+
+*** 
+obj = {
+    'name': 'Maria',
+    'age': '4'
+}
+
+for key in obj:
+    print (key + '= ' + obj[key])
