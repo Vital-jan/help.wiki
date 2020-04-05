@@ -23,11 +23,19 @@ str(x)
 
 Logical: and, or, not
 
-*** 
-obj = {
-    'name': 'Maria',
-    'age': '4'
-}
+*** Arrays
+arr = [5,10,15]
+try:
+    i = arr.index (10)
+    print ('arr[' + str(i) + '] = ' + str(arr[i]))
+except ValueError:
+    print ("Not found")
 
-for key in obj:
-    print (key + '= ' + obj[key])
+arr = {123: '=123=', 150: '=125='}
+s = None
+for key in arr:
+    print (arr[key])
+    if (key == 124): s = key
+print (s)
+if (s == None): print ("s=None")
+
