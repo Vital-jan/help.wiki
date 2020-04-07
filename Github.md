@@ -36,7 +36,7 @@ git checkout <branch> - select branch
 
 git checkout -b <branch> - create new branch & switch to it
 
-git commit -am <commit_message> - create a new local commit on current branch
+git commit -m <commit_message> - create a new local commit on current branch
 
 git log - commits history list
 
