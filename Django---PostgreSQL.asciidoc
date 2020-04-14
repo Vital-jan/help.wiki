@@ -1,16 +1,18 @@
 https://igorosa.com/sozdanie-sajta-na-pythondjango-ustanovka-django-i-sozdanie-proekta/
 
-Django install:
+> Django install:
+
 	pip3 install Django
 	python3 -m django --version
 	django-admin startproject <projectname> - new django project
-	python3 manage.py startapp polls - create new django application
+	python3 manage.py startapp <app_name> - create new django application
 
 	pip3 freeze > requirements.txt
 	pip3 install -r requirements.txt
 
-***
-in settings.py:
+
+> settings.py:
+
 	INSTALLED_APPS = [
 	    'polls.apps.PollsConfig', # (where polls is an application name)
 	    'django.contrib.admin',
@@ -20,7 +22,6 @@ in settings.py:
 	    'django.contrib.messages',
 	    'django.contrib.staticfiles',
 	]
-
 	DATABASES = {
     		'default': {
 			'ENGINE': 'django.db.backends.postgresql',
@@ -31,37 +32,38 @@ in settings.py:
 			'PORT': '',
 		    }
 		}
+
 ***
 	python3 manage.py runserver - start django server (127.0.0.1)
 	(or: python3 manage.py runserver 0:8000 - start django server at defines ip and port)
 
-	python3 manage.py shell
-		from ratu.rfop_service import Rfop_class
-		f=Rfop_class()
-		f.save_to_db(f.record)
+	python3 manage.py shell - start python command line
 
+	python3 manage.py makemigrations
+	python3 manage.py migrate
 
-	python manage.py makemigrations
-	python manage.py migrate
+***
 
+> Postgresql install:
 
-postgresql install:
 	sudo apt install postgresql
 	sudo apt install postgresql-client-common
 	sudo apt install python3-dev libpq-dev
 	pip3 install psycopg2
 
-sudo -u postgres psql - start postgres session 
+***
 
-postgres=# CREATE DATABASE myproject; (";" must be at the and of each line)
-postgres=# CREATE USER myprojectuser WITH PASSWORD '1234';
-\password <user_name>
+> sudo -u postgres psql - start postgres session
+
+postgres=# - postgres command line invite
+
+CREATE DATABASE myproject; (";" must be at the and of each line in SQL)
+CREATE USER myprojectuser WITH PASSWORD '1234';
 CREATE TABLE table_name();
-
-postgres=# 
-show timezone;
 ALTER USER <user> WITH PASSWORD '<password>'; - change user password
 DROP DATABASE <database>; - delete database (db must be disconnect)
+
+\password <user_name>
 \password - change user password
 \l - databases list
 \c - database select
@@ -78,32 +80,33 @@ DROP DATABASE <database>; - delete database (db must be disconnect)
 
 **********************************************************************
 
-PostgreSQL instalation
-1. $ sudo apt install postgresql
-> ...'Success. You can now start the database server using:
-    /usr/lib/postgresql/10/bin/pg_ctl -D /var/lib/postgresql/10/main -l logfile start$'...
-2. Install postgresql client:
-    $ sudo apt install postgresql-client-common
-3. Acsess to postgresql:
-    $ sudo -i -u postgres
-    $ psql
-    > postgres=# \q  - for quite
-or:
-    $ sudo -u postgres psql
-4.Create user (superuser):
+
+> Create user (superuser):
     
     $ createuser -P -s -e name
     $ man createuser
-5. Create db:
+
+> Create db:
+
     $ createdb name
-6. Psycopg2 installation short version:
+
+> Psycopg2 installation short version:
+
     $ sudo apt install python3-dev libpq-dev
-    $ pip install psycopg2
-$ pip uninstall psycopg2
+    $ pip3 install psycopg2
+
+> Psycopg2 installation long version:
+
+$ pip3 uninstall psycopg2
+
 $ git clone https://github.com/psycopg/psycopg2
+
 $ cd psycopg2
+
 $ python3 setup.py build
+
 $ sudo python3 setup.py install
+
 $ python3 -c 'from psycopg2.extras import NumericRange'
+
 $ echo $?
-0
