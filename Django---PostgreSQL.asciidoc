@@ -57,28 +57,31 @@ https://igorosa.com/sozdanie-sajta-na-pythondjango-ustanovka-django-i-sozdanie-p
 
 postgres=# - postgres command line invite
 
-CREATE DATABASE myproject; (";" must be at the and of each line in SQL)
-CREATE USER myprojectuser WITH PASSWORD '1234';
-CREATE TABLE table_name();
-ALTER USER <user> WITH PASSWORD '<password>'; - change user password
-DROP DATABASE <database>; - delete database (db must be disconnect)
+ CREATE DATABASE myproject; (";" must be at the and of each line in SQL)
+ CREATE USER myprojectuser WITH PASSWORD '1234';
+ CREATE TABLE table_name();
+ ALTER USER <user> WITH PASSWORD '<password>'; - change user password
+ DROP DATABASE <database>; - delete database (db must be disconnect)
+ DROP TABLE <table_name>; - delete table
+ TRUNCATE TABLE <table name> - clear table
+ TRUNCATE TABLE <table name> CASCADE - clear table with linked tables
 
-\password <user_name>
-\password - change user password
-\l - databases list
-\c - database select
-\? - commands list
-\q - exit postgress session
-\dt — список всех таблиц.
-\d table — структура таблицы table.
-\du — список всех пользователей и их привилегий.
-\dt+ — список всех таблиц с описанием.
-\dt *s* — список всех таблиц, содержащих s в имени.
-\i FILE — выполнить команды из файла FILE.
-\o FILE — сохранить результат запроса в файл FILE.
-\a — переключение между режимами вывода: с/без выравнивания
+ \password <user_name>
+ \password - change user password
+ \l - databases list
+ \c - database select
+ \? - commands list
+ \q - exit postgress session
+ \dt — список всех таблиц.
+ \d table — структура таблицы table.
+ \du — список всех пользователей и их привилегий.
+ \dt+ — список всех таблиц с описанием.
+ \dt *s* — список всех таблиц, содержащих s в имени.
+ \i FILE — выполнить команды из файла FILE.
+ \o FILE — сохранить результат запроса в файл FILE.
+ \a — переключение между режимами вывода: с/без выравнивания
 
-**********************************************************************
+***
 
 
 > Create user (superuser):
