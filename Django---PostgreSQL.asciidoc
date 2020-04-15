@@ -53,6 +53,7 @@ https://igorosa.com/sozdanie-sajta-na-pythondjango-ustanovka-django-i-sozdanie-p
  3. Create file <script_filename.py> in root django directory
 
 then we can use command:
+
  python3 manage.py runscript <script_filename>
 
 ***
