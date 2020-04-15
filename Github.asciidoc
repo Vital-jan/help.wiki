@@ -1,4 +1,4 @@
->new git project:
+> new git project:
 
 git init
 
@@ -14,15 +14,18 @@ git push origin master
 
 ***
 
->clone existing repository:
+> clone existing repository:
 
 git clone <url>
 
-***
 
 > refresh existing project:
 
 git remote add <upstream> <url>
+
+git remote remove <name>
+
+git remote -v : list remote urls
 
 git pull upstream master
 
