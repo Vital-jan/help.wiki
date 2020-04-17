@@ -43,6 +43,8 @@ git commit -m <commit_message> - create a new local commit on current branch
 
 git log - commits history list
 
+git log --name-status - filenames in commit
+
 git reset --soft <commit_name> - ??
 
 git reset --hard <commit_number>
