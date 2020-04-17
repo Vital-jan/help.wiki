@@ -47,6 +47,10 @@ git reset --soft <commit_name> - ??
 
 git reset --hard <commit_number>
 
+git rm <filename> - delete file from commit
+
+git stash
+
 git revert <commit1> <commit2> <commit...> ???
 
 git merge ???
