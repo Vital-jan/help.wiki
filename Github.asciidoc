@@ -1,3 +1,5 @@
+https://agladky.ru/blog/git-cheat-sheet/[Git commands]
+
 > new git project:
 
 git init
