@@ -64,3 +64,12 @@ var.2:
    file = open (filename, "w")
    file.write (json.dumps(my_dict))
    file.close
+
+> Time interval:
+
+ d1 = time.time()
+ ..........
+ ..........
+ d2 = time.time()
+ print (d2-d1)            
+ 
