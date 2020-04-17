@@ -45,6 +45,8 @@ git log - commits history list
 
 git log --name-status - filenames in commit
 
+git reset --soft HEAD~1 - back to 1 commit
+
 git reset --soft <commit_name> - ??
 
 git reset --hard <commit_number>
