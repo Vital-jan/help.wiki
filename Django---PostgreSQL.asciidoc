@@ -133,6 +133,41 @@ $ echo $?
 
 https://webdevblog.ru/sozdanie-django-api-ispolzuya-django-rest-framework-apiview/?unapproved=3275&moderation-hash=8cc2d21cbb42474726b5d778a332d9f3#comment-3275[Tutorial]
 
+***
+
 > Django REST framework pagination:
 
 https://medium.com/@zoejoyuliao/django-rest-framework-add-custom-pagination-c758a4f127fa[Tuturial]
+
+> Add pagination.py
+
+ Create a file named ‘pagination.py’ in your project folder (near the settings.py)
+
+> Edit pagination.py (make a class named CustomPagination):
+
+ from rest_framework.pagination import PageNumberPagination
+ from rest_framework.response import Response
+ DEFAULT_PAGE = 1
+ class CustomPagination(PageNumberPagination):
+    page = DEFAULT_PAGE
+    page_size = 10
+    page_size_query_param = 'page_size'
+    def get_paginated_response(self, data):
+        return Response({
+            'links': {
+                'next': self.get_next_link(),
+                'previous': self.get_previous_link()
+            },
+            'total': self.page.paginator.count,
+            'page': int(self.request.GET.get('page', DEFAULT_PAGE)),
+            'page_size': int(self.request.GET.get('page_size', self.page_size)),
+            'results': data
+        })
+
+> Add it to settings.py:
+
+ //settings.py
+ REST_FRAMEWORK = {
+    'DEFAULT_PAGINATION_CLASS':    
+         '<project_name>.pagination.CustomPagination'
+ }
