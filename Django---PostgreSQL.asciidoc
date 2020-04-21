@@ -127,3 +127,12 @@ $ sudo python3 setup.py install
 $ python3 -c 'from psycopg2.extras import NumericRange'
 
 $ echo $?
+
+***
+> Django REST framework install:
+
+https://webdevblog.ru/sozdanie-django-api-ispolzuya-django-rest-framework-apiview/?unapproved=3275&moderation-hash=8cc2d21cbb42474726b5d778a332d9f3#comment-3275[Tutorial]
+
+> Django REST framework pagination:
+
+https://medium.com/@zoejoyuliao/django-rest-framework-add-custom-pagination-c758a4f127fa[Tuturial]
