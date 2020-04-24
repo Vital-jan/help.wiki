@@ -68,6 +68,7 @@ then we can use the command:
 ***
 
 > start postgres session:
+
  sudo -u postgres psql
 
 postgres=# - postgres command line invite
