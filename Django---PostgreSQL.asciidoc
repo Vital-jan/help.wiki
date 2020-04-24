@@ -98,38 +98,6 @@ postgres=# - postgres command line invite
 
 ***
 
-
-> Create user (superuser):
-    
-    $ createuser -P -s -e name
-    $ man createuser
-
-> Create db:
-
-    $ createdb name
-
-> Psycopg2 installation short version:
-
-    $ sudo apt install python3-dev libpq-dev
-    $ pip3 install psycopg2
-
-> Psycopg2 installation long version:
-
-$ pip3 uninstall psycopg2
-
-$ git clone https://github.com/psycopg/psycopg2
-
-$ cd psycopg2
-
-$ python3 setup.py build
-
-$ sudo python3 setup.py install
-
-$ python3 -c 'from psycopg2.extras import NumericRange'
-
-$ echo $?
-
-***
 > Django REST framework install:
 
 https://webdevblog.ru/sozdanie-django-api-ispolzuya-django-rest-framework-apiview/?unapproved=3275&moderation-hash=8cc2d21cbb42474726b5d778a332d9f3#comment-3275[Tutorial]
