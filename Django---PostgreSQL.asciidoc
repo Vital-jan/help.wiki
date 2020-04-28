@@ -54,7 +54,7 @@ https://igorosa.com/sozdanie-sajta-na-pythondjango-ustanovka-django-i-sozdanie-p
 
 then we can use the command:
 
- python3 manage.py runscript <script_filename>
+ python3 manage.py runscript <script_filename.py>
 
 ***
 
