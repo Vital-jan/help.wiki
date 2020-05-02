@@ -13,10 +13,15 @@
  python (Linting, Debugging (multi-threaded, remote), Intellisense, Jupyter Notebooks, code formatting, refactoring, unit tests, snippets, and more.)
 
 ***
+> Type checking:
 
  if value is None:
  if value is not None:
  value.isdigital (.isnumeric, .isdecimal) - returns true, if value is integer & if value > 0; 
+ 
+ 
+ print (isinstance(s, (int, float)))
+ print (type(s) == str)
 
  float(x)
  int(x)
