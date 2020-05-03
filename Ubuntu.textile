@@ -6,6 +6,9 @@ inxi -Fzx
 
 > wifi autodisconnect:
 
+iwconfig
+sudo iwconfig wlo1 power off - power management off
+
 sudo modprobe iwlwifi 11n_disable=1 - fix wifi autodisable
 
 apt install laptop-mode-tools
