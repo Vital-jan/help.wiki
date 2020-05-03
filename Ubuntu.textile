@@ -8,6 +8,9 @@ inxi -Fzx
 
 iwconfig
 sudo iwconfig wlo1 power off - power management off
+ifconfig
+sudo ifconfig wlo1 down
+sudo ifconfig wlo1 up
 
 sudo modprobe iwlwifi 11n_disable=1 - fix wifi autodisable
 
