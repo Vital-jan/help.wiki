@@ -19,3 +19,5 @@ pwd - узнать текущий путь (например /home/vital/Documen
 > default-ssl.conf:
 
  DocumentRoot /home/vital/Documents/projects/
+
+sudo apachectl configtest - проверить настройки
