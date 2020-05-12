@@ -1,0 +1,21 @@
+> sudo apt install apache2
+
+создать папку для проектов и войти в нее
+
+pwd - узнать текущий путь (например /home/vital/Documents/projects/)
+
+> etc/apache2/apache2.conf:
+
+  <Directory /home/vital/Documents/projects/>
+  Options Indexes FollowSymLinks
+  AllowOverride None
+  Require all granted
+  </Directory>
+
+> 000-default.conf:
+
+ DocumentRoot /home/vital/Documents/projects/
+
+> default-ssl.conf:
+
+ DocumentRoot /home/vital/Documents/projects/
