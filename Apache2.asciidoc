@@ -16,6 +16,10 @@ pwd - узнать текущий путь (например /home/vital/Documen
 
  DocumentRoot /home/vital/Documents/projects/
 
+> php.ini:
+
+ short_open_tag = On
+
 > default-ssl.conf:
 
  DocumentRoot /home/vital/Documents/projects/
