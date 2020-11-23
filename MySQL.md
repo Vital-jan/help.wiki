@@ -17,12 +17,12 @@ sudo service mysql start
 
 sudo mysql
 
-mysql>
+mysql> CREATE DATABASE db1;
 
-CREATE DATABASE db1;
+mysql> use db1;
 
-use db1;
+mysql> GRANT ALL PRIVILEGES ON db1.* TO 'root'@'localhost';
 
-GRANT ALL PRIVILEGES ON db1.* TO 'root'@'localhost';
+mysql> source {dbname}.sql - import database
 
-source {dbname}.sql - import database
+mysql> select host, user, password from mysql.user;
