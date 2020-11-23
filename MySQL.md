@@ -13,8 +13,16 @@ apt update
 
 apt install mysql-server mysql-client -y
 
+sudo service mysql start
+
+sudo mysql
+
+mysql>
+
 CREATE DATABASE db1;
 
 use db1;
 
 GRANT ALL PRIVILEGES ON db1.* TO 'root'@'localhost';
+
+source {dbname}.sql - import database
