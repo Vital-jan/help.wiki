@@ -31,4 +31,4 @@ mysql> select host, user, password from mysql.user;
 
 mysql> SHOW VARIABLES LIKE 'validate_password%'; - show validate password variables
 
-mysql> set global validate_password_policy = LOW;
+mysql> set global validate_password_policy = LOW; // look at variables list by command above
