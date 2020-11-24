@@ -26,3 +26,7 @@ mysql> GRANT ALL PRIVILEGES ON db1.* TO 'root'@'localhost';
 mysql> source {dbname}.sql - import database
 
 mysql> select host, user, password from mysql.user;
+
+mysql> SHOW VARIABLES LIKE 'validate_password%'; - show validate password variables
+
+mysql> set global validate_password_policy = LOW;
