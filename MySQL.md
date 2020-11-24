@@ -13,6 +13,8 @@ apt update
 
 apt install mysql-server mysql-client -y
 
+sudo mysql_secure_installation
+
 sudo service mysql start
 
 sudo mysql
