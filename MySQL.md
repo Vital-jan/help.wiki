@@ -7,11 +7,11 @@ sudo rm -Rf /var/lib/mysql
 
 wget https://dev.mysql.com/get/mysql-apt-config_0.8.15-1_all.deb
 
-dpkg -i mysql-apt-config_0.8.15-1_all.deb
+sudo dpkg -i mysql-apt-config_0.8.15-1_all.deb
 
-apt update
+sudo apt update
 
-apt install mysql-server mysql-client -y
+sudo apt install mysql-server mysql-client -y
 
 sudo mysql_secure_installation
 
@@ -32,3 +32,5 @@ mysql> select host, user, password from mysql.user;
 mysql> SHOW VARIABLES LIKE 'validate_password%'; - show validate password variables
 
 mysql> set global validate_password_policy = LOW; // look at variables list by command above
+
+sudo mysql --skip-grant-tables --user=root - 
