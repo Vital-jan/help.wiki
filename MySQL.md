@@ -5,6 +5,8 @@ sudo apt remove --autoremove mysql-server mysql-client
 
 sudo rm -Rf /var/lib/mysql*
 
+sudo rm -Rf /etc/mysql
+
 wget https://dev.mysql.com/get/mysql-apt-config_0.8.15-1_all.deb
 
 sudo dpkg -i mysql-apt-config_0.8.15-1_all.deb
