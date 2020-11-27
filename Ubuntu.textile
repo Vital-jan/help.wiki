@@ -1,3 +1,11 @@
+> Type any one of the following command to find os name and version in Linux:
+cat /etc/os-release
+lsb_release -a
+hostnamectl
+> Type the following command to find Linux kernel version:
+uname -r
+
+
 > Звільнити заблокований порт:
  sudo netstat -ntulp - показати стан портів (див. PID/Program name)
  kill -9 <PID> - зупинити процесс
