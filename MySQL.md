@@ -1,19 +1,8 @@
-> Installation of MySQL un Ubuntu 20.04 (Focal Fossa)
-https://www.scaleway.com/en/docs/installation-of-mysql/
+> mysql install:
 
-sudo apt remove --autoremove mysql-server mysql-client
+the best is install LAMP server (php, mysql, apache);
 
-sudo rm -Rf /var/lib/mysql*
-
-sudo rm -Rf /etc/mysql
-
-wget https://dev.mysql.com/get/mysql-apt-config_0.8.15-1_all.deb
-
-sudo dpkg -i mysql-apt-config_0.8.15-1_all.deb
-
-sudo apt update
-
-sudo apt install mysql-server mysql-client -y
+after mysql installed:
 
 sudo mysql_secure_installation
 
@@ -21,18 +10,57 @@ sudo service mysql start
 
 sudo mysql
 
+
+>============================================
+
+look for users and hosts:
+
+mysql> select user, host, plugin from mysql.user;
+
+ // if plugin of "root" user = "auth_socket":
+
+mysql> USE mysql;
+
+mysql> UPDATE user SET plugin='mysql_native_password' WHERE User='root';
+
+mysql> FLUSH PRIVILEGES;
+
+mysql> exit;
+
+$ sudo service mysql restart
+
+>=======================
+
 mysql> CREATE DATABASE db1;
 
-mysql> use db1;
+mysql> use {dbname};
 
-mysql> GRANT ALL PRIVILEGES ON db1.* TO 'root'@'localhost';
+mysql> GRANT ALL PRIVILEGES ON {dbname}.* TO 'root'@'localhost';
 
-mysql> source {dbname}.sql - import database
+mysql> source {sqlfilename}.sql - import database
 
-mysql> select host, user, password from mysql.user;
+>==================================================
+
+password validation options:
 
 mysql> SHOW VARIABLES LIKE 'validate_password%'; - show validate password variables
 
 mysql> set global validate_password_policy = LOW; // look at variables list by command above
 
-sudo mysql --skip-grant-tables --user=root - 
+//=================================
+
+> DBeaver error: MySQL Public Key Retrieval is not allowed
+
+To change the settings on Dbeaver:
+
+1) Right click your connection, choose "Edit Connection"
+
+2) On the "Connection settings" screen (main screen) click on "Edit Driver Settings"
+
+3) Click on "Connection properties"
+
+4) Right click the "user properties" area and choose "Add new property"
+
+5) Add two properties: "useSSL" and "allowPublicKeyRetrieval"
+
+6) Set their values to  "false" and "true" by double clicking on the "value" column
