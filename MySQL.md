@@ -1,8 +1,12 @@
 > mysql install:
 
-the best is install LAMP server (php, mysql, apache);
+the best is install LAMP server (php, mysql, apache):
 
-after mysql installed:
+sudo apt-get update
+
+sudo apt-get install lamp-server^
+
+> after mysql installed:
 
 sudo mysql_secure_installation
 
