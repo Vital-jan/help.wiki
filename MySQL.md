@@ -10,6 +10,8 @@ sudo apt-get install lamp-server^
 
 sudo mysql_secure_installation
 
+=> ... Would you like to setup VALIDATE PASSWORD component? - answer "no"!!!!!
+
 sudo service mysql start
 
 sudo mysql
@@ -25,7 +27,9 @@ mysql> select user, host, plugin from mysql.user;
 
 mysql> USE mysql;
 
-mysql> UPDATE user SET plugin='mysql_native_password' WHERE User='root';
+mysql> UPDATE user SET plugin='caching_sha2_password' WHERE User='root';
+
+mysql> alter user 'root'@'localhost' identified by '';
 
 mysql> FLUSH PRIVILEGES;
 
@@ -35,7 +39,7 @@ $ sudo service mysql restart
 
 >=======================
 
-mysql> CREATE DATABASE db1;
+mysql> CREATE DATABASE {dbname};
 
 mysql> use {dbname};
 
@@ -45,7 +49,7 @@ mysql> source {sqlfilename}.sql - import database
 
 >==================================================
 
-password validation options:
+password validation options (if necessary):
 
 mysql> SHOW VARIABLES LIKE 'validate_password%'; - show validate password variables
 
