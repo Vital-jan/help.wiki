@@ -4,6 +4,11 @@ sudo apt install libapache2-mod-php - связка php7 с apache
  short_open_tag=On
  display_errors = On
  extension=mysqli //(default is commented)
+
+Модуль simplexml:
+sudo apt-get install php-xml
+sudo service apache2 restart
+
 -------------------------------------
 simple_html_dom.php - парсинг сайтов
 -------------------------------------
