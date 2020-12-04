@@ -6,6 +6,7 @@ sudo apt install libapache2-mod-php - связка php7 с apache
  extension=mysqli //(default is commented)
 
 Модуль simplexml:
+echo function_exists('simplexml_load_file');
 sudo apt-get install php-xml
 sudo service apache2 restart
 
