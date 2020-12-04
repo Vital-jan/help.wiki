@@ -3,7 +3,7 @@ sudo apt install libapache2-mod-php - связка php7 с apache
 > php.ini:
  short_open_tag=On
  display_errors = On
-
+ extension=mysqli //(default is commented)
 -------------------------------------
 simple_html_dom.php - парсинг сайтов
 -------------------------------------
@@ -17,7 +17,7 @@ echo mysqli_character_set_name ($db_connect);
 # коментарий
 
 echo "aaa"."ddd";
-<?="sss"." ddd" ?> - краткая форма echo
+<?="sss"." ddd" ?> - краткая форма echo. = должно быть сразу после тега.
 
 $a = &$b; - ссылка
 
@@ -53,6 +53,11 @@ bool(), boolean() - преобр. в boolean
 в двойных кавычках допускаются спецсимволы \n и обрабатываются пер-ные
 \t - табуляция
 \$ - знак $
+
+вставка значений пер-ных в строку:
+$str = "abc";
+echo "123{$str}456"; //123abc456
+echo "123$str***"; //123abc*** - фигурные скобки можно опускать если после имени переменной следуют спецсимволы
 
 strlen($str);
 $str .= "abc"; - эквивалент $str = $str + 'abc';
