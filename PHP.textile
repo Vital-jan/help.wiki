@@ -1,5 +1,8 @@
 sudo apt install php7
-sudo apt install libapache2-mod-php - связка php7 с apache
+sudo apt install libapache2-mod-php - связка php7 с apache ???
+php -v // php verion
+php -m // installed php modules list
+
 > php.ini:
  short_open_tag=On
  display_errors = On
@@ -21,6 +24,10 @@ echo mysqli_character_set_name ($db_connect);
 //
 /* ..... */ 
 # коментарий
+
+изменение типов:
+(string)$i
+(int)$str
 
 echo "aaa"."ddd";
 <?="sss"." ddd" ?> - краткая форма echo. = должно быть сразу после тега.
