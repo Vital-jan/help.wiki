@@ -1,5 +1,4 @@
 sudo apt install php7
-sudo apt install libapache2-mod-php - связка php7 с apache ???
 php -v // php verion
 php -m // installed php modules list
 
@@ -7,6 +6,7 @@ php -m // installed php modules list
  short_open_tag=On
  display_errors = On
  extension=mysqli //(default is commented)
+ extension=mbstring //(default is commented)
 
 Модуль simplexml:
 echo function_exists('simplexml_load_file');
