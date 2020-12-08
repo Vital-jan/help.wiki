@@ -1,0 +1,19 @@
+> php.ini:
+ short_open_tag=On
+ display_errors = On
+ extension=mysqli //(default is commented)
+ extension=mbstring //(default is commented)
+ //mbstring - может потребоваться установка sudo apt install
+
+sudo apt-get install php-mbstring
+bitrix_server_test.php - тест настроек. запускается из корня.
+
+> ORM
+ CModule::IncludeModule("iblock"); - подключение модуля iblock
+ echo CIBlockSection::GetCount(["IBLOCK_ID"=>$blockID, "DEPTH_LEVEL"=>1]); - к-во разделов в корне инфоблока $blockID
+
+$list = CIBlockSection::GetList([], ["IBLOCK_ID"=>$blockID, "DEPTH_LEVEL" => "1"], false); - вывод списка разделов в корне инфоблока $blockID
+while($el = $list->GetNext())
+{
+	print_r($el);
+}
