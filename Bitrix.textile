@@ -26,6 +26,7 @@ while($el = $list->GetNext())
 $bs = new CIBlockSection;
 $arFields = Array(
  "IBLOCK_ID" => 21,
+ "IBLOCK_SECTION_ID"=>NULL, // add to root
  "NAME" => "The new section",
  "CODE"=>"tns" // required field
 );
