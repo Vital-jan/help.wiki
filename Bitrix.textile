@@ -8,12 +8,30 @@
 sudo apt-get install php-mbstring
 bitrix_server_test.php - тест настроек. запускается из корня.
 
-> ORM
- CModule::IncludeModule("iblock"); - подключение модуля iblock
- echo CIBlockSection::GetCount(["IBLOCK_ID"=>$blockID, "DEPTH_LEVEL"=>1]); - к-во разделов в корне инфоблока $blockID
+> === ORM ===
+Module::IncludeModule("iblock"); - подключение модуля iblock
 
-$list = CIBlockSection::GetList([], ["IBLOCK_ID"=>$blockID, "DEPTH_LEVEL" => "1"], false); - вывод списка разделов в корне инфоблока $blockID
+cho CIBlockSection::GetCount(["IBLOCK_ID"=>$blockID, "DEPTH_LEVEL"=>1]); - к-во разделов в корне инфоблока $blockID
+
+> --- вывод списка разделов корня инфоблока $blockID:
+
+$list = CIBlockSection::GetList([], ["IBLOCK_ID"=>$blockID, "DEPTH_LEVEL" => "1"], false);  
 while($el = $list->GetNext())
 {
 	print_r($el);
 }
+
+> --- Добавление раздела в корень инфоблока $blockID:
+
+$bs = new CIBlockSection;
+$arFields = Array(
+ "IBLOCK_ID" => 21,
+ "NAME" => "The new section",
+ "CODE"=>"tns" // required field
+);
+
+$ID = $bs->Add($arFields);
+
+echo "New ID: ".$ID;
+
+
