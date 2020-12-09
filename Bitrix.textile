@@ -26,6 +26,8 @@ while($el = $list->GetNext())
 	print_r($el);
 }
 
+> --- Проверка наличия раздела $id в инфоблоке $iblock
+echo CIBlockSection::GetCount(["BLOCK_ID"=>$iblock, "ID"=>$id]);
 > --- Добавление раздела в корень инфоблока $blockID:
 
 $bs = new CIBlockSection;
