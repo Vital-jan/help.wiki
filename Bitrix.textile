@@ -8,6 +8,11 @@
 sudo apt-get install php-mbstring
 bitrix_server_test.php - тест настроек. запускается из корня.
 
+> === Компонент ===
+$arResult[] - содержит данные инфоблока
+$arResult["FIELDS"]
+$arResult["PROPERTIES"]
+
 > === ORM ===
 Module::IncludeModule("iblock"); - подключение модуля iblock
 
