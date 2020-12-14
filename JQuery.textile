@@ -1,3 +1,5 @@
+slick - слайдер (плагин) https://kenwheeler.github.io/slick/
+
 `https://html5book.ru/vvedenie-v-jquery/`
 `https://easings.net/uk - смягчение анимации jquery`
 `https://devionity.com/uk/courses/dive-into-ajax/jquery-ajax-methods - ajax`
