@@ -42,4 +42,19 @@ $ID = $bs->Add($arFields);
 
 echo "New ID: ".$ID;
 
+//-----------------------------------
+На AJAX страницах нет смысла подключать визуальные части header и footer. Вместо require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
+
+пропишите require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_before.php");
+
+Таким образом Вы подключите служебную часть пролога, то есть все функции битрикс, но не будет выводиться header. Следовательно не придется применять
+
+$GLOBALS['APPLICATION']->RestartBuffer();
+
+Вместо
+
+require($_SERVER["DOCUMENT_ROOT"]."/bitrix/footer.php");
+
+пропишите require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/epilog_after.php");
+
 
