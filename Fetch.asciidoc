@@ -29,7 +29,8 @@
         console.log('No data returned, possible error occurred in php file.')
       });
 
-.PHP for method 2: 
+.PHP for method 2:
+----
 <?
   var_dump($_POST['selected']);
   $s = $_POST['selected'];
