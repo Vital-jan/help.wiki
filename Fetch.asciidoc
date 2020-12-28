@@ -5,7 +5,6 @@
       body: 'foo=bar&lorem=ipsum' // similar GET request
     })
 
-//---------------------------------------------------------
   // Method 2:
   let fd = new FormData;
   fd.append('start', 1);
@@ -30,11 +29,12 @@
         console.log('No data returned, possible error occurred in php file.')
       });
 
-// PHP for method 2: ---------------------------------
-<?php
 
+
+//---------------------------------------------
+// PHP for method 2: 
+<?
   var_dump($_POST['selected']);
   $s = $_POST['selected'];
   var_dump(json_decode($s));
-
 ?>
