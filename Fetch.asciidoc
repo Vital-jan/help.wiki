@@ -1,11 +1,11 @@
-  // Method 1:
+.Method 1:
   fetch('test2.php', {
       method: 'post',  
       headers: {"Content-type": "application/x-www-form-urlencoded; charset=UTF-8"},  
       body: 'foo=bar&lorem=ipsum' // similar GET request
     })
 
-  // Method 2:
+.Method 2:
   let fd = new FormData;
   fd.append('start', 1);
   fd.append('selected', JSON.stringify([1,2,3,4,5]))
@@ -29,10 +29,7 @@
         console.log('No data returned, possible error occurred in php file.')
       });
 
-
-
-//---------------------------------------------
-// PHP for method 2: 
+.PHP for method 2: 
 <?
   var_dump($_POST['selected']);
   $s = $_POST['selected'];
