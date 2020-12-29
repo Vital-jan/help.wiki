@@ -1,14 +1,18 @@
+
+----
 sudo apt install php7
 php -v // php verion
 php -m // installed php modules list
-
-> php.ini:
+----
+.php.ini:
+----
  short_open_tag=On
  display_errors = On
  extension=mysqli //(default is commented)
  extension=mbstring //(default is commented)
-
-Модуль simplexml:
+----
+.Модуль simplexml:
+----
 echo function_exists('simplexml_load_file');
 sudo apt-get install php-xml
 sudo service apache2 restart
@@ -17,10 +21,34 @@ sudo service apache2 restart
 simple_html_dom.php - парсинг сайтов
 -------------------------------------
 
-Кодировка php mysql:
+----
+.Кодировка php mysql:
+
+----
 mysqli_set_charset($db_connect, 'utf8');
 echo mysqli_character_set_name ($db_connect);
+----
+. Сортировка массива-таблицы по одному из полей:
+----
+$arr = [
+    ['a'=>2, 'b'=>3],
+    ['a'=>4, 'b'=>3],
+    ['a'=>3, 'b'=>3],
+    ['a'=>5, 'b'=>3],
+    ['a'=>7, 'b'=>3],
+  ];
 
+function cmp($a, $b){
+  if ($a == $b) return 0;
+  return ($a['a'] < $b['a']) ? -1 : 1;
+};
+
+usort($arr, 'cmp');
+print_r($arr);
+----
+
+. COMMON:
+----
 //
 /* ..... */ 
 # коментарий
