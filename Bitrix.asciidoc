@@ -1,4 +1,5 @@
-> php.ini:
+.php.ini:
+----
  short_open_tag=On
  display_errors = On
  extension=mysqli //(default is commented)
@@ -7,29 +8,43 @@
 
 sudo apt-get install php-mbstring
 bitrix_server_test.php - тест настроек. запускается из корня.
-
-> === Компонент ===
+----
+.Компонент
+----
 $arResult[] - содержит данные инфоблока
 $arResult["FIELDS"]
 $arResult["PROPERTIES"]
+----
 
-> === ORM ===
+$cmain->GetCurPage() - текущий путь
+
+.Подключение CSS:
+----
+require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
+$APPLICATION->SetTitle("Title");
+$cmain = new CMain;
+$cmain->SetAdditionalCSS($cmain->GetCurPage().'styles.css');
+----
+.ORM
+----
 Module::IncludeModule("iblock"); - подключение модуля iblock
 
-cho CIBlockSection::GetCount(["IBLOCK_ID"=>$blockID, "DEPTH_LEVEL"=>1]); - к-во разделов в корне инфоблока $blockID
-
-> --- вывод списка разделов корня инфоблока $blockID:
-
+CIBlockSection::GetCount(["IBLOCK_ID"=>$blockID, "DEPTH_LEVEL"=>1]); - к-во разделов в корне инфоблока $blockID
+----
+.вывод списка разделов корня инфоблока $blockID:
+----
 $list = CIBlockSection::GetList([], ["IBLOCK_ID"=>$blockID, "DEPTH_LEVEL" => "1"], false);  
 while($el = $list->GetNext())
 {
 	print_r($el);
 }
-
-> --- Проверка наличия раздела $id в инфоблоке $iblock
+----
+.Проверка наличия раздела $id в инфоблоке $iblock
+----
 echo CIBlockSection::GetCount(["BLOCK_ID"=>$iblock, "ID"=>$id]);
-> --- Добавление раздела в корень инфоблока $blockID:
-
+----
+.Добавление раздела в корень инфоблока $blockID:
+----
 $bs = new CIBlockSection;
 $arFields = Array(
  "IBLOCK_ID" => 21,
