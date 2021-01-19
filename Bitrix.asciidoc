@@ -5,9 +5,12 @@
  extension=mysqli //(default is commented)
  extension=mbstring //(default is commented)
  //mbstring - может потребоваться установка sudo apt install
+ mbstring.func_overload=2
+ mbstring.internal_encoding=UTF-8
 
 sudo apt-get install php-mbstring
 bitrix_server_test.php - тест настроек. запускается из корня.
+Установить права доступа для user bitrix и group bitrix на папку распаковки архива и файл restore.php
 ----
 .Компонент
 ----
