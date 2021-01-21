@@ -1,0 +1,11 @@
+== Create and save xml file from array:
+----
+$xml = new SimpleXMLElement('<?xml version="1.0" encoding="UTF-8"?><pictures/>');
+foreach($pictures as $val) {
+  $el = $xml->addChild('picture');
+  $el->addChild('namecategory', $val['namecategory']);
+  $el->addChild('img', $val['img']);
+}
+echo $xml->asXML();
+file_put_contents('fold_pictures.xml', $xml->asXML());
+----
