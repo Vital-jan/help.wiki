@@ -22,6 +22,9 @@
 
 7.Дать права записи пользователю и группе bitrix на папку сайта и все файлы внутри папки
 
+  sudo chown -R {user}:{group} {path}
+  sudo chmod -R 775 {path}
+
 8.В базе mysql создать пользователя bitrix@localhost с паролем:
 
 	alter user 'bitrix'@'localhost' identified by '{password}';
