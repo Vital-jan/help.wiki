@@ -26,25 +26,20 @@ pwd - узнать текущий путь (например /home/vital/Documen
 
 sudo apachectl configtest - проверить настройки
 
-Создать новый веб сервер:
+--- Создать новый веб сервер:
 
 > etc/apache2/sites-enabled, etc/apache2/sites-available:
 
-создать файл {имя_сервера}.conf
-содержимое файла:
-<VirtualHost *:80>
-
+ создать файл {имя_сервера}.conf
+ содержимое файла:
+ <VirtualHost *:80>
 	ServerName {имя_сервера}
-
 	ServerAdmin webmaster@{....}
 	DocumentRoot /home/vital/Documents/projects/{имя_папки}
-
 	ErrorLog ${APACHE_LOG_DIR}/error.log
 	CustomLog ${APACHE_LOG_DIR}/access.log combined
+ </VirtualHost>
 
-</VirtualHost>
+> файл etc/hosts:
 
-> файл etc/hosts
-
-127.0.0.3	{имя_сервера}
-127.0.0.3	ci
+ 127.0.0.3	{имя_сервера}
