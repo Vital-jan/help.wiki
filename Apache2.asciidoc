@@ -43,3 +43,8 @@ sudo apachectl configtest - проверить настройки
 	CustomLog ${APACHE_LOG_DIR}/access.log combined
 
 </VirtualHost>
+
+> файл etc/hosts
+
+127.0.0.3	{имя_сервера}
+127.0.0.3	ci
