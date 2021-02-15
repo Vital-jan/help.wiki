@@ -2,3 +2,5 @@
 
  // database host:
  $config['base_url'] = $_SERVER['HTTP_HOST'].'/'; 
+
+ $config['index_page'] = '';
