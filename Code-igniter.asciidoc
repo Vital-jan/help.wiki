@@ -4,3 +4,4 @@
  $config['base_url'] = $_SERVER['HTTP_HOST'].'/'; 
 
  $config['index_page'] = '';
+ $config['log_threshold'] = 0; - уровень ошибок, записываемых в лог.
