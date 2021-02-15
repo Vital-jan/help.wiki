@@ -72,3 +72,5 @@ To change the settings on Dbeaver:
 5) Add two properties: "useSSL" and "allowPublicKeyRetrieval"
 
 6) Set their values to  "false" and "true" by double clicking on the "value" column
+
+7) Verify server sertificate: set to false
