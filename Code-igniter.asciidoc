@@ -5,3 +5,5 @@
 
  $config['index_page'] = '';
  $config['log_threshold'] = 0; - уровень ошибок, записываемых в лог.
+
+> файл application/config/database.php
