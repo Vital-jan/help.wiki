@@ -7,3 +7,23 @@
  $config['log_threshold'] = 0; - уровень ошибок, записываемых в лог.
 
 > файл application/config/database.php
+
+> Start project:
+
+ создаем шаблоны header.php и footer.php в views/templates
+ создаем страницу {page}.php в views/pages
+ создаем контроллер Page.php в controllers и помещаем в него:
+<?php
+ class Page extends CI_Controller {
+  public function view($page = 'page')
+  {
+    if ( ! file_exists(APPPATH.'/views/pages/'.$page.'.php'))
+    {
+        show_404();
+    }
+    $data['title'] = "My title ...";
+    $this->load->view('templates/header', $data);
+    $this->load->view('pages/'.$page, $data);
+    $this->load->view('templates/footer', $data);	
+  }
+ }
