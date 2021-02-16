@@ -29,3 +29,8 @@
  }
 
 Доступ к странице: {host_name}/index.php/{class_name}/{method_name}
+
+> Маршрутизация:
+
+ config/routes.php:
+ $route['default_controller'] = 'page/view'; //{class_name}/{method_name}
