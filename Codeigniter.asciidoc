@@ -30,7 +30,31 @@
 
 Доступ к странице: {host_name}/index.php/{class_name}/{method_name}
 
+> Убрать index.php из url:
+
+ apache2.conf:
+ <Directory /{host_path}>
+	Options Indexes FollowSymLinks
+	AllowOverride All
+	Require all granted
+ </Directory>
+
+ .htaccess: (в корневой папке проекта)
+ <IfModule mod_rewrite.c> // должен быть установлен модуль rewrite apache2
+    RewriteEngine On
+
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    RewriteCond $1 !^(index\.php)
+    RewriteRule ^(.*)$ index.php [L]
+ </IfModule>
+
+ config.php:
+ $config['index_page'] = '';
+
 > Маршрутизация:
 
  config/routes.php:
- $route['default_controller'] = 'page/view'; //{class_name}/{method_name}
+ $route['default_controller'] = 'page/view'; //{class_name}/{method_name}; - главная страница
+ $route['{url}'] = '{class_name}/{method_name}';
