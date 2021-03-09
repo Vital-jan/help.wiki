@@ -41,11 +41,11 @@ $ sudo service mysql restart
 
 mysql> CREATE DATABASE {dbname};
 
+mysql> source {dbname.sql} // restore database from dump
+
 mysql> use {dbname};
 
 mysql> GRANT ALL PRIVILEGES ON {dbname}.* TO 'root'@'localhost';
-
-mysql> source {sqlfilename}.sql - import database
 
 >==================================================
 
