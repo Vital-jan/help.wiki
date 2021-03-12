@@ -26,9 +26,13 @@ https://www.hostcms.ru/documentation/step-by-step/templates/jquery.validate/
           });
 
 
-// каждое поле формы должно иметь класс required;
+Каждое поле формы должно иметь класс **required**;
 
-        Список правил:
+Cтилизовать поля с ошибками:
+
+    полям, содержащим ошибку, jquery назначает класс error
+
+Список правил:
 
         required — поле обязательное для заполнения (true или false);
         remote — указывается файл для проверки поля (например: "check.php");
