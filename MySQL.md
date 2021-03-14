@@ -16,6 +16,16 @@ sudo service mysql start
 
 sudo mysql
 
+sudo mysql -u root -p // вход с паролем
+
+default user (вход без пароля):
+    
+    файл ~/.my.cnf:
+
+    [mysql]
+    user=user
+    password=password
+
 
 >============================================
 
