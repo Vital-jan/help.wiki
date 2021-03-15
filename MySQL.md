@@ -1,3 +1,9 @@
+> mysql uninstall:
+
+    sudo apt-get remove --purge mysql-server mysql-client
+    sudo apt-get autoremove
+    sudo apt-get autoclean
+
 > mysql install:
 
 the best is install LAMP server (php, mysql, apache):
