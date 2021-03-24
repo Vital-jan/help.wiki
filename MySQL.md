@@ -90,3 +90,19 @@ To change the settings on Dbeaver:
 6) Set their values to  "false" and "true" by double clicking on the "value" column
 
 7) Verify server sertificate: set to false
+
+>Create new table:
+
+   CREATE TABLE Persons (
+
+    ID int NOT NULL,
+
+    LastName varchar(255) NOT NULL,
+
+    FirstName varchar(255),
+
+    Age int,
+
+    PRIMARY KEY (ID)
+
+ );
