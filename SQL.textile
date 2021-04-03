@@ -1,3 +1,9 @@
+Создание таблицы:
+CREATE TABLE Persons (
+    ID int NOT NULL,
+    PRIMARY KEY (ID)
+);
+
 
 > Пристегиваем макс. значение к каждой записи:
 
