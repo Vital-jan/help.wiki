@@ -1,8 +1,9 @@
 Создание таблицы:
-CREATE TABLE Persons (
-    ID int NOT NULL,
-    PRIMARY KEY (ID)
+CREATE TABLE user_groups (
+id int NOT NULL,
+PRIMARY KEY (is)
 );
+
 
 
 > Пристегиваем макс. значение к каждой записи:
