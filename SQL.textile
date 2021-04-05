@@ -1,7 +1,7 @@
 Создание таблицы:
 CREATE TABLE user_groups (
 id int NOT NULL,
-PRIMARY KEY (is)
+PRIMARY KEY (id)
 );
 
 
