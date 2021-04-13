@@ -11,3 +11,6 @@ AuthUser=vitaljan.spam@gmail.com
 AuthPass={password}
 
  test: sudo ssmtp -vvv revceivers-email@gmail.com
+
+ php:
+echo mail("vitaljan@gmail.com", "Test email", "Text email \n text2", "From: Vitaljan <vitaljan.spam@gmail.com>");
