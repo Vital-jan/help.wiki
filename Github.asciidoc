@@ -1,5 +1,45 @@
 https://agladky.ru/blog/git-cheat-sheet/[Git commands]
 
+> different git accounts for ssh:
+
+ git config --local --get user.name (git -config -global)
+ git config --local --get user.email
+ git config --local user.email "user_email"
+ git config --local user.name "user_name"
+
+ ssh-add -D // delete all cached keys before
+ ssh-add ~/.ssh/{key1_filename} // without .pub
+ ssh-add ~/.ssh/{key2_filename} // without .pub
+
+configure ~/.ssh/config file:
+
+ #user1 account
+ Host user1.github.com
+ HostName github.com
+ User git
+ IdentityFile ~/.ssh/{key1}
+
+ #user2 account
+ Host user2.github.com
+ HostName github.com
+ User git
+ IdentityFile ~/.ssh/{key2}
+	
+and from https://gist.github.com/jexchan/2351996:
+
+ #activehacker account
+ Host github.com-activehacker
+ HostName github.com
+ User git
+ IdentityFile ~/.ssh/id_rsa_activehacker
+
+ #jexchan account
+ Host github.com-jexchan
+ HostName github.com
+ User git
+ IdentityFile ~/.ssh/id_rsa_jexchan
+
+
 > new git project:
 
 git init
