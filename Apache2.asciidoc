@@ -43,3 +43,35 @@ sudo apachectl configtest - проверить настройки
 > файл etc/hosts:
 
  127.0.0.3	{имя_сервера}
+
+> CORS:
+
+ sudo a2enmod headers - install module mod_headers.c
+ ls /etc/apache2/mods-enabled - test is module installed
+ sudo service apache2 restart
+ sudo a2dismod headers - remove module
+
+ .htaccess:
+
+ < ifmodule mod_headers.c >
+    Header always set Access-Control-Allow-Origin: "www"
+    Header always set Access-Control-Allow-Methods "POST, GET, PUT, DELETE"
+    Header always set Access-Control-Allow-Headers "*"
+    Header set Access-Control-Allow-Credentials true
+ < /ifmodule >
+
+ <FilesMatch "\.(js)$"> - from js sources only
+ ...
+ </FilesMatch>
+
+
+
+
+> CORS php:
+
+    header('Access-Control-Allow-Origin: *');
+    header('Access-Control-Allow-Methods: PUT, POST, GET, DELETE');
+    header('Access-Control-Allow-Headers: content-type');
+    header('Access-Control-Allow-Credentials: true');
+    
+    echo json_encode(getallheaders());
