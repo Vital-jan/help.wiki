@@ -9,6 +9,9 @@ uname -r
 > Звільнити заблокований порт:
  sudo netstat -ntulp - показати стан портів (див. PID/Program name)
  kill -9 <PID> - зупинити процесс
+ або:
+ lsof -i tcp:3000 - показати процеси
+ kill -9 {process id}
 
 > Utils:
 sudo apt install laptop-mode-tools
