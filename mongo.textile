@@ -1,0 +1,16 @@
+https://docs.mongodb.com/manual/tutorial/install-mongodb-on-ubuntu/
+https://proselyte.net/tutorials/mongodb/query_document/
+
+$ sudo service mongod start
+$ mongosh
+
+use {database} - select or create db
+db - show current db
+show dbs - show all databases
+db.createCollection(имя_коллекции[, свойства_коллекции])
+show collections -...
+db.ИМЯ_КОЛЛЕКЦИИ.drop()
+db.ИМЯ_КОЛЛЕКЦИИ.insert(документ)
+db.ИМЯ_КОЛЛЕКЦИИ.find()
+db["oldCollectionILLEGALName"].renameCollection("someBetterName")
+/^bar$/i - lowercase/uppercase
