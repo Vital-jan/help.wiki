@@ -40,6 +40,9 @@
  </Directory>
 
  .htaccess: (в корневой папке проекта)
+
+  sudo a2enmod rewrite // активировать модуль rewrite
+
  <IfModule mod_rewrite.c> // должен быть установлен модуль rewrite apache2
     RewriteEngine On
 
