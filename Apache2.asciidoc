@@ -1,6 +1,6 @@
 > sudo apt install apache2
 
-> Создаем etc/apache2/{servername.conf}:
+> Создаем etc/apache2/sites-enabled{servername.conf}:
 
  <VirtualHost *:80>
 	
