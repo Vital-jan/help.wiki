@@ -22,7 +22,27 @@ SELECT books.picture FROM books WHERE deleted = 0 ORDER BY RAND() LIMIT 3
 
 > Вложенный SELECT:
 SELECT authors.author, authors.author_id, cnt, authors.photo, authors.describe FROM authors LEFT JOIN (SELECT distinct bookauthor.author, Count(*) as cnt FROM bookauthor group by bookauthor.author ) AS authorcount ON authors.author_id = authorcount.author
-
+***
+> И еще:
+SELECT events.*,
+    users.name AS author_name,
+    users.img AS author_img,
+    communities.group_name AS group_name,
+    communities.group_img AS group_img, counts.registered_count
+FROM events
+LEFT JOIN communities ON communities.id = group_id
+LEFT JOIN users ON users.id = author_id
+LEFT JOIN(
+    SELECT
+        event_id,
+        COUNT(*) as registered_count
+    FROM
+        `registration`
+    GROUP BY
+        event_id
+) AS counts
+ON
+    counts.event_id = events.id;
 ***
 > Подсчет уникальных записей в таблицах связанных "многие-ко-многим"
 select author, count(*) as cnt from (select distinct book, author from bookauthor) as s1 group by author order by author desc
