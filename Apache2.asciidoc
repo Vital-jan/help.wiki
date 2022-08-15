@@ -20,7 +20,7 @@
 
 </VirtualHost>
 
-sudo a2ensite example.com.conf - activate
+sudo a2ensite {servername.conf} - activate
 
 sudo apachectl configtest - проверить настройки
 
