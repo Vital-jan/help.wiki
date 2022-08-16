@@ -1,5 +1,9 @@
 > sudo apt install -y apache2 php7.4 libapache2-mod-php7.4 mysql-server php-mbstring php7.4-mbstring phpmyadmin
 
+or:
+
+> sudo apt-get install lamp-server^
+
 
 > Создаем etc/apache2/sites-available/{servername.conf}:
 
