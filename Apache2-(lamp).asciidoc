@@ -1,27 +1,23 @@
-> sudo apt install -y apache2 php7.4 libapache2-mod-php7.4 mysql-server php-mbstring php7.4-mbstring phpmyadmin
+ sudo apt install -y apache2 php7.4 libapache2-mod-php7.4 mysql-server php-mbstring php7.4-mbstring phpmyadmin
 
-or the best:
+> or the best:
 
-> sudo apt-get install lamp-server^
+ sudo apt-get install lamp-server^
 
 
 > Создаем etc/apache2/sites-available/{servername}.conf:
 
  <VirtualHost *:80>
-	
 	DocumentRoot /home/vital/Documents/projects/react_bike_api/
 	ServerName bike_api
 	ServerAdmin vitaljan@gmail.com
-
 	<Directory /home/vital/Documents/projects/react_bike_api/>
 		Options Indexes FollowSymLinks
 		AllowOverride All
 		Require all granted
 	</Directory>
-
 	ErrorLog ${APACHE_LOG_DIR}/error.log
 	CustomLog ${APACHE_LOG_DIR}/access.log combined
-
 </VirtualHost>
 
 > activate new local host:
