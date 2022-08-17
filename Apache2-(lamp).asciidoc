@@ -20,7 +20,7 @@
 	CustomLog ${APACHE_LOG_DIR}/access.log combined
 </VirtualHost>
 
-> activate new local host:
+> activate new local host (after this step you must see {servername}.conf file in "sites-enable" folder:
 
  sudo a2ensite {servername}.conf
 
