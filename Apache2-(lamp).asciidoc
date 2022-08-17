@@ -1,11 +1,11 @@
 > sudo apt install -y apache2 php7.4 libapache2-mod-php7.4 mysql-server php-mbstring php7.4-mbstring phpmyadmin
 
-or:
+or the best:
 
 > sudo apt-get install lamp-server^
 
 
-> Создаем etc/apache2/sites-available/{servername.conf}:
+> Создаем etc/apache2/sites-available/{servername}.conf:
 
  <VirtualHost *:80>
 	
@@ -24,7 +24,15 @@ or:
 
 </VirtualHost>
 
-sudo a2ensite {servername.conf} - activate
+> activate new local host:
+
+ sudo a2ensite {servername}.conf
+
+> restart apache server:
+
+ systemctl reload apache2
+
+> check apache settings:
 
 sudo apachectl configtest - проверить настройки
 
