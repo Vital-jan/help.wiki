@@ -4,8 +4,11 @@
 
  sudo apt-get install lamp-server^
 
+> create the new host (etc/hosts):
 
-> Создаем etc/apache2/sites-available/{servername}.conf:
+ 127.0.0.3	{server_name}
+
+> create etc/apache2/sites-available/{servername}.conf:
 
  <VirtualHost *:80>
 	DocumentRoot /home/vital/Documents/projects/react_bike_api/
@@ -30,12 +33,8 @@
 
 > check apache settings:
 
-sudo apachectl configtest - проверить настройки
+sudo apachectl configtest
 
-
-> файл etc/hosts:
-
- 127.0.0.3	{имя_сервера}
 
 > CORS:
 
