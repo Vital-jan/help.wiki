@@ -1,4 +1,5 @@
 > for remove "index.php" from address bar:
+
  Create .htacess in root folder, above application folder and type:
  RewriteEngine On
  RewriteCond %{REQUEST_FILENAME} !-f
