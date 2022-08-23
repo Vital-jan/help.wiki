@@ -11,13 +11,15 @@
 
 > application/config/config.php:
 
- // database host:
- $config['base_url'] = $_SERVER['HTTP_HOST'].'/'; 
+ $config['base_url'] = '';
+ or $config['base_url'] = $_SERVER['HTTP_HOST'].'/'; 
 
- $config['index_page'] = '';
+ $config['index_page'] = 'index.php';
  $config['log_threshold'] = 0; - уровень ошибок, записываемых в лог.
 
-> файл application/config/database.php
+> файл application/config/database.php - add to .gitignore
+
+> Rename application and system folders, then change settings in the index.php in the root of project
 
 > Start project:
 
