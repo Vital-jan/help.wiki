@@ -27,9 +27,15 @@
 
  sudo a2ensite {servername}.conf
 
+> deactivate localhost:
+
+ sudo a2dissite {servername}.conf
+
 > restart apache server:
 
  systemctl reload apache2
+ or
+ sudo service apache2 restart
 
 > check apache settings:
 
