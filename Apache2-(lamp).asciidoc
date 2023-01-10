@@ -42,6 +42,7 @@
 sudo apachectl configtest
 
 > site on another port:
+
     in etc/apache2/ports.conf:
  Listen {port_number}
    in etc/apache2/sites-available/{sitename}.conf:
