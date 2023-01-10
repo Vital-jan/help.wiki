@@ -41,6 +41,12 @@
 
 sudo apachectl configtest
 
+> site on another port:
+    in etc/apache2/ports.conf:
+ Listen {port_number}
+   in etc/apache2/sites-available/{sitename}.conf:
+ <VirtualHost *:{port_number}>
+ sudo service apache2 restart
 
 > CORS:
 
