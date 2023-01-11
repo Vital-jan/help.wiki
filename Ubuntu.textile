@@ -64,3 +64,5 @@ ip addr show
 > ip address (remote):
 wget -qO - eth0.me
 alias getip="wget -qO - eth0.me"
+
+journalctl -f -u NetworkManager
