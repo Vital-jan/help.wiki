@@ -65,4 +65,10 @@ ip addr show
 wget -qO - eth0.me
 alias getip="wget -qO - eth0.me"
 
+>log output:
 journalctl -f -u NetworkManager
+
+>Network manager:
+nm
+>Network manager text interface:
+nmtui
