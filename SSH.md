@@ -24,3 +24,9 @@ for unmount create "unmount.sh":
 #!/bin/bash
 
 fusermount -u /home/vital/virtual
+
+> Generate ssh key:
+
+ ssh-keygen
+
+ ssh-copy-id vital@192.168.88.10
