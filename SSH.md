@@ -1,8 +1,10 @@
 ip a - current ip
 
-ssh root@172.16.114.130 - connect to remote ip
+> connect to remote host:
 
-sshfs - mount remote ip
+ ssh root@172.16.114.130
+
+> mount remote host as local folder
 
 usage:
  sshfs [user@]host:[dir] mountpoint [options]
