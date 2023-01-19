@@ -90,3 +90,29 @@
 > Network manager text interface:
 
  nmtui
+
+> Add new user:
+
+ sudo useradd {user}
+
+ sudo useradd -ou 0 -g 0 {user} - grand him the same privileges as root
+
+ sudo passwd {user} - set him a password
+
+> Grant Root Privileges To Existent User:
+
+ open /etc/passwd and just change UID and GID to 0:
+
+ before: {user}:x:1001:1001::/home/alice:/bin/sh
+
+ after: {user}:x:1001:1001::/home/alice:/bin/sh
+
+> Add User To Root Group:
+
+ $ sudo usermod -a -G root {user}
+
+> Delete User With Root Privileges:
+
+ To delete him, firstly open the /etc/passwd file and change his UID
+
+ sudo userdel {user}
